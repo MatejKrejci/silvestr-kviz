@@ -1,17 +1,18 @@
 // Televize / notebook: vede hru, hlídá čas, vyhodnocuje. Hostitel tu slučuje a uznává odpovědi.
 import { otevriDb, esc, jeDemo } from './db.js';
 import { KOLA, PORADI, vyhodnot, oboduj, nactiOtazky, vylosuj } from './pravidla.js';
-import { fmt, slovy } from './text.js';
+import { fmt } from './text.js';
 import qrcode from '../lib/qrcode.mjs';
 
 const app = document.getElementById('app');
 const REZERVA = 1500;            // ms navíc na doručení odpovědí odeslaných na poslední chvíli
+const ROZMYSLENI = 3000;         // ms na změnu odpovědi, když už mají všichni odesláno
 const nacti = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
 const VYCHOZI = { ...Object.fromEntries(PORADI.map(t => [t, { n: 5, cas: KOLA[t].cas }])), osobni: { n: 1, cas: 20 } };
 
 let hra = nacti('kviz-tv', null), db;
 let hraci = {}, osobni = {}, odpovedi = {}, zasoba = {}, chyby = [];
-let odhlas = null, vybrana = null, zavira = false, posledniSekunda = null, zvuk = null, pripraveno = false;
+let odhlas = null, vybrana = null, zavre = null, posledniSekunda = null, zvuk = null, pripraveno = false;
 const hrane = new Set(nacti('kviz-hrane', []));
 
 start().catch(e => {
@@ -75,7 +76,7 @@ function zmena() {
 }
 
 function poslouchej() {
-  odhlas?.(); odpovedi = {}; zavira = false;
+  odhlas?.(); odpovedi = {};
   odhlas = db.on(`odpovedi/${qid()}`, v => {
     odpovedi = v || {};
     if (hra.faze !== 'otazka') return;
@@ -83,12 +84,12 @@ function poslouchej() {
   });
 }
 
+const maHotovo = p => !!odpovedi[p] && !odpovedi[p].meni;      // meni: hráč si odpověď zrovna přepisuje, do odeslání platí ta původní
+/** Každá změna odpovědi odpočet spustí znovu, rozepsaná oprava ho zastaví. */
 function kdyzMajiVsichni() {
-  const lidi = maHrat();
-  if (hra.pauza || zavira || !lidi.length || !lidi.every(p => odpovedi[p])) return;
-  zavira = true;
-  const id = qid();
-  setTimeout(() => { zavira = false; if (hra.faze === 'otazka' && qid() === id && !hra.pauza) uzavri(); }, 700);
+  const hotovo = () => { const l = hra.faze === 'otazka' && !hra.pauza ? maHrat() : []; return l.length > 0 && l.every(maHotovo); };
+  clearTimeout(zavre);
+  if (hotovo()) zavre = setTimeout(() => { if (hotovo()) uzavri(); }, ROZMYSLENI);
 }
 
 function spustOtazku() {
@@ -267,7 +268,6 @@ function tik() {
 // ---------- obrazovky ----------
 const adresa = () => { const u = new URL('index.html', location.href); u.search = ''; u.hash = ''; u.searchParams.set('h', hra.kod); const emu = new URLSearchParams(location.search).get('emu'); if (emu) u.searchParams.set('emu', emu); return u.href.replace('index.html', ''); };
 function qr() { const c = qrcode(0, 'M'); c.addData(adresa()); c.make(); return c.createSvgTag({ scalable: true, margin: 2 }); }
-const kratce = n => n >= 1e6 ? slovy(n, 1) : fmt(n);      // dlouhá čísla by z řádku vytlačila jméno
 const klavesa = '<kbd>mezerník</kbd>';
 
 function kresli() {
@@ -336,7 +336,7 @@ function otazka() {
   const x = q(), lidi = maHrat();
   return `${hlavicka()}<section class="otazka"><div><p class="nad">${x.autor ? `Ptá se ${esc(jmeno(x.autor))}` : x.jednotka ? `Odpověz číslem (${esc(x.jednotka)})` : '&nbsp;'}</p><h1>${esc(x.text)}</h1></div>
     <div class="sklenice" role="timer"><i id="pivo"></i><b id="sekundy"></b></div></section>
-    <ul class="odpovedeli">${lidi.map(p => `<li class="${odpovedi[p] ? 'ma' : ''}">${esc(jmeno(p))}</li>`).join('')}</ul>
+    <ul class="odpovedeli">${lidi.map(p => `<li class="${maHotovo(p) ? 'ma' : ''}">${esc(jmeno(p))}</li>`).join('')}</ul>
     <div class="ovladani"><button class="druhe" data-a="pridej">+15 sekund</button><button class="druhe" data-a="vymen">${x.autor ? 'Přeskočit otázku' : 'Jiná otázka'}</button><button class="druhe" data-a="dal">Ukončit hned</button>${tlPauza}</div>`;
 }
 
@@ -354,7 +354,7 @@ const spravne = () => {
 
 function skupiny(upravy) {
   const t = typ(), v = oboduj(t, hra.r, q().autor);
-  if (t === 'pocitaci') return hra.r.tipy.length ? `<ol class="tipy">${hra.r.tipy.map(m => `<li class="${v[m.pid].p ? 'pije' : ''}"><b>${esc(jmeno(m.pid))}</b><span>${kratce(m.n)}</span><small>${m.rozdil ? `vedle o ${kratce(m.rozdil)}` : 'přesně'}</small><em>${v[m.pid].b ? `+${v[m.pid].b}` : ''}</em></li>`).join('')}</ol>` : '<p>Nikdo netipoval.</p>';
+  if (t === 'pocitaci') return hra.r.tipy.length ? `<ol class="tipy">${hra.r.tipy.map(m => `<li class="${v[m.pid].p ? 'pije' : ''}"><b>${esc(jmeno(m.pid))}</b><span>${fmt(m.n)}</span><small>${m.rozdil ? `vedle o ${fmt(m.rozdil)}` : 'přesně'}</small><em>${v[m.pid].b ? `+${v[m.pid].b}` : ''}</em></li>`).join('')}</ol>` : '<p>Nikdo netipoval.</p>';
   if (!hra.r.skupiny.length) return '<p>Nikdo nic nenapsal.</p>';
   return `<div class="skupiny">${hra.r.skupiny.map((g, i) => `<div class="skupina ${g.ok ? '' : 'spatne'} ${upravy && vybrana === i ? 'vybrana' : ''}" ${upravy ? `data-a="skupina:${i}"` : ''}>
     <div class="sk-hlava"><b>${esc(g.label)}</b><span>${g.members.length}×</span>${t !== 'sto' && upravy ? `<button class="uznat" data-a="uznat:${i}">${g.ok ? 'Uznáno ✓' : 'Neuznáno ✗'}</button>` : ''}</div>

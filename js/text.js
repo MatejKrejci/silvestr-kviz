@@ -81,10 +81,10 @@ export function cislo(s) {
   return /^\d+(\.\d+)?$/.test(t) ? Number(t) : null;
 }
 
-export const fmt = n => Number(n).toLocaleString('cs-CZ', { maximumFractionDigits: 3 });
+export const fmt = n => Number(n).toLocaleString('cs-CZ', { maximumFractionDigits: 10 });
 
-/** „1 500 000“ -> „1,5 milionu“, aby se lidi nesekli o nulu */
-export function slovy(n, mist = 2) {
+/** „1 500 000“ -> „1,5 milionu“, aby se lidi nesekli o nulu. Nezaokrouhluje. */
+export function slovy(n, mist = 12) {
   for (const [r, nazev] of [[1e12, 'bilionu'], [1e9, 'miliardy'], [1e6, 'milionu'], [1e3, 'tisíce']])
     if (n >= r) return `${(n / r).toLocaleString('cs-CZ', { maximumFractionDigits: mist })} ${sklonuj(n / r, r, mist)}`;
   return '';

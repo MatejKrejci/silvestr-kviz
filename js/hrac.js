@@ -142,7 +142,7 @@ function kresli() {
   const f = stav?.faze || 'lobby', K = KOLA[stav?.kolo];
   document.body.dataset.kolo = f === 'lobby' || f === 'konec' ? '' : stav?.kolo || '';
   // překreslovat jen při změně, jinak by se mazal rozepsaný text
-  const klic = [f, stav?.kolo, stav?.q?.id, !!moje, f === 'vysledek' ? JSON.stringify(stav?.vys?.[pid] || 0) : '', ['vysledek', 'zebricek', 'konec'].includes(f) ? JSON.stringify(stav?.body || 0) : '',
+  const klic = [f, stav?.kolo, stav?.q?.id, moje ? (moje.meni ? 'meni' : `ma ${moje.v}`) : '', f === 'vysledek' ? JSON.stringify(stav?.vys?.[pid] || 0) : '', ['vysledek', 'zebricek', 'konec'].includes(f) ? JSON.stringify(stav?.body || 0) : '',
     ['lobby', 'kolo', 'zebricek'].includes(f) ? `${!!mojeOsobni}${upravujeOsobni}${!!stav?.osobniZavreno}` : ''].join('|');
   if (klic === obrazovka) return;
   obrazovka = klic;
@@ -161,21 +161,32 @@ function kresli() {
   if (f === 'otazka') {
     const q = stav.q;
     if (q.autor === pid) { app.innerHTML = `<p class="nad">Otázka ${q.i} z ${q.n}</p><h1>Tohle je tvoje otázka</h1><p>${esc(q.text)}</p><p>Teď jen sleduj, kdo tě zná.</p>`; return; }
-    if (moje) { app.innerHTML = `<p class="nad">Otázka ${q.i} z ${q.n}</p><h1>Odesláno</h1><p class="moje">${esc(q.vstup === 'cislo' ? fmt(cislo(moje.v)) : moje.v)}</p><p>Čeká se na ostatní.</p>`; return; }
+    if (moje && !moje.meni) {
+      app.innerHTML = `<p class="nad">Otázka ${q.i} z ${q.n}</p><h1>Odesláno</h1><p class="moje">${esc(q.vstup === 'cislo' ? fmt(cislo(moje.v)) : moje.v)}</p><p>Čeká se na ostatní.</p><button type="button" class="druhe" id="zmen">Změnit odpověď</button>`;
+      $('#zmen').onclick = () => {
+        if (stav.pauza || stav.faze !== 'otazka' || stav.konec <= db.now()) return;
+        moje = { ...moje, meni: true };      // původní odpověď platí, dokud neodešle novou
+        db.set(`odpovedi/${stav.q.id}/${pid}`, moje);
+        kresli();
+      };
+      return;
+    }
     const cis = q.vstup === 'cislo';
     app.innerHTML = `<form class="otazka"><p class="nad">Otázka ${q.i} z ${q.n}${q.autorJmeno ? `, ptá se ${esc(q.autorJmeno)}` : ''}</p>
       <h1>${esc(q.text)}</h1>
       <label for="o">${cis ? `Tvůj tip${q.jednotka ? ` (${esc(q.jednotka)})` : ''}` : 'Tvoje odpověď'}</label>
-      <input id="o" maxlength="${cis ? 22 : 80}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" ${cis ? 'inputmode="decimal" placeholder="Jen číslo"' : ''}>
-      <p id="nahled" aria-live="polite">&nbsp;</p><button>Odeslat</button></form>`;
+      <input id="o" maxlength="${cis ? 22 : 80}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" ${cis ? 'inputmode="decimal" placeholder="Jen číslo"' : ''} value="${esc(moje?.v)}">
+      <p id="nahled" aria-live="polite">&nbsp;</p><button>${moje ? 'Odeslat změnu' : 'Odeslat'}</button></form>`;
     const i = $('#o');
     i.focus({ preventScroll: true });
+    if (moje) i.select();
     if (cis) i.oninput = () => {
       const [cela, ...des] = i.value.replace(/\./g, ',').replace(/[^\d,]/g, '').split(',');
       i.value = cela.replace(/\B(?=(\d{3})+$)/g, ' ') + (des.length ? ',' + des.join('') : '');
       const n = cislo(i.value);
       $('#nahled').textContent = n >= 1000 ? slovy(n) : '\u00a0';
     };
+    if (cis && moje) i.oninput();
     $('form').onsubmit = e => { e.preventDefault(); if (!odesli()) i.focus(); };
     return;
   }
@@ -202,7 +213,7 @@ function kresli() {
 }
 
 function odesli() {
-  const i = $('#o'); if (!i || moje || stav.pauza) return false;
+  const i = $('#o'); if (!i || (moje && !moje.meni) || stav.pauza) return false;
   const v = i.value.trim();
   if (!v || (stav.q.vstup === 'cislo' && cislo(v) === null)) return false;
   moje = { v, t: db.now() };

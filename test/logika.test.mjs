@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { norm, preklepy, najdi, seskup, cislo, slovy } from '../js/text.js';
+import { norm, preklepy, najdi, seskup, cislo, slovy, fmt } from '../js/text.js';
 import { KOLA, vyhodnot, oboduj, nactiOtazky, vylosuj } from '../js/pravidla.js';
 
 const od = o => Object.fromEntries(Object.entries(o).map(([p, v]) => [p, { v }]));
@@ -24,6 +24,7 @@ test('přesná shoda má přednost před překlepem', () => {
 test('čísla', () => {
   assert.equal(cislo('1 500 000'), 1500000); assert.equal(cislo('3,5'), 3.5); assert.equal(cislo('1.500'), 1500);
   assert.equal(cislo('abc'), null); assert.equal(cislo(''), null); assert.equal(cislo('-5'), null);
+  assert.equal(slovy(1234567), '1,234567 milionu'); assert.equal(fmt(3486938).replace(/\s/g, ' '), '3 486 938'); assert.equal(fmt(22.5 - 22.4), '0,1');
   assert.equal(slovy(1500000), '1,5 milionu'); assert.equal(slovy(2000), '2 tisíce'); assert.equal(slovy(5e9), '5 miliard');
 });
 test('100 Čechů: největší skupina 100, menší míň, sólo pije', () => {
@@ -63,6 +64,14 @@ test('Osobní: autor bere podle toho, kolik lidí to ví, ale ne všichni a ne n
   assert.equal(kolo({ a: 'brno', b: 'x', c: 'y', d: 'z', e: 'Praha' }).x.b, 30);
   const vsichni = kolo({ a: 'brno', b: 'brno', c: 'brno', d: 'brno', e: 'brno' });
   assert.deepEqual([vsichni.x.b, vsichni.x.p], [0, false]);
+  // hostitel uzná poslední špatnou odpověď: hráč dostane 100 a autor o body nesmí přijít
+  const r = vyhodnot('osobni', q, od({ a: 'brno', b: 'brno', c: 'brno', d: 'brno', e: 'v Brně na Lesné' }), h);
+  assert.equal(oboduj('osobni', r, 'x').x.b, 100); r.skupiny.find(g => !g.ok).ok = true;
+  const uznano = oboduj('osobni', r, 'x'); assert.deepEqual([uznano.e.b, uznano.x.b, uznano.x.p], [100, 100, false]);
+  for (let n = 1; n <= 5; n++) for (let dobre = 0; dobre < n; dobre++) {      // uznání autorovi nikdy neubere, ať hraje kolik chce lidí
+    const l = h.slice(0, n), s = vyhodnot('osobni', q, od(Object.fromEntries(l.map((p, i) => [p, i < dobre ? 'Brno' : `mimo ${'xyzuv'[i].repeat(6)}`]))), l);
+    for (let pred = oboduj('osobni', s, 'x').x.b, g; g = s.skupiny.find(y => !y.ok);) { g.ok = true; const po = oboduj('osobni', s, 'x').x.b; assert.ok(po >= pred && po <= 100, `${n} lidí, ${dobre} dobře: ${pred} -> ${po}`); pred = po; }
+  }
   const nikdo = kolo({ a: 'Praha' });
   assert.deepEqual([nikdo.x.b, nikdo.x.p, nikdo.a.p], [0, true, false]);
 });
