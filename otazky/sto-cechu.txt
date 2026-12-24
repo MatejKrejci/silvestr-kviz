@@ -1,0 +1,101 @@
+# 100 ČECHŮ: jedna otázka na řádek. Správná odpověď není, vyhrává ta nejčastější.
+# Řádky s # na začátku se ignorují.
+
+Co si lidi nejčastěji zapomenou doma?
+Na co se vymlouváš, když přijdeš pozdě?
+Co uděláš jako první, když se ráno probudíš?
+Co si dáš k jídlu, když jsi opilý?
+Co si koupíš v noci na benzínce?
+Nejlepší jídlo na kocovinu?
+Co si lidi dávají za novoroční předsevzetí?
+Které novoroční předsevzetí lidi poruší jako první?
+Co nesmí chybět na silvestrovské party?
+Co se na Silvestra nejčastěji pokazí?
+Co lidi dělají přesně o půlnoci na Silvestra?
+Jaký alkohol už nikdy nechceš cítit?
+Co lidi píšou, když jsou opilí?
+Komu lidi volají, když jsou opilí?
+Kde lidi usnou, když to na party přeženou?
+Která písnička roztančí každou párty?
+Která česká písnička se zpívá u táboráku?
+Co je první věc, která tě napadne, když se řekne Brno?
+Co je první věc, která tě napadne, když se řekne Ostrava?
+Co je první věc, která tě napadne, když se řekne Slovensko?
+Co si cizinci představí, když se řekne Česko?
+Co si Čech vždycky bere s sebou k moři?
+Kam jezdí Češi nejčastěji k moři?
+Co Češi kradou z hotelů?
+Co si vezmeš na pustý ostrov?
+Co bys zachránil jako první z hořícího bytu, kromě lidí a zvířat?
+Co si koupíš jako první, když vyhraješ ve Sportce?
+Co lidi nejvíc štve v MHD?
+Co lidi nejvíc štve na spolubydlících?
+Kvůli čemu se nejčastěji hádají páry?
+Kvůli čemu se lidi nejčastěji rozcházejí?
+Na co se lidi ptají na prvním rande?
+Kam se chodí na první rande?
+Co je největší turn-off na prvním rande?
+Čeho si všimneš na druhém člověku jako první?
+Co lidi nejčastěji lžou na Tinderu?
+Co má na profilovce na Tinderu každý druhý chlap?
+Kde mají lidi nejradši sex, když nepočítáš postel?
+Co lidi říkají, když nechtějí mít sex?
+Co člověka spolehlivě vyruší při sexu?
+Co lidi schovávají v nočním stolku?
+O čem lidi nejčastěji lžou rodičům?
+Co říkají rodiče pořád dokola?
+Co má každá babička doma?
+Co ti babička vždycky nabídne?
+Co najdeš u každého Čecha na chatě?
+Co Čech dělá v neděli odpoledne?
+Typické nedělní jídlo u nás doma?
+Nejhorší jídlo ze školní jídelny?
+Nejlepší jídlo ze školní jídelny?
+Na jaký předmět ve škole vzpomínáš nejhůř?
+Na co se student vymlouvá, když neodevzdá práci?
+Co student dělá místo učení?
+Co jí student na konci měsíce?
+Jaká je typická studentská brigáda?
+Co se vždycky najde v lednici u studenta?
+Co lidi dělají na záchodě kromě toho, proč tam šli?
+Co lidi dělají, když jsou sami doma?
+Co lidi zpívají ve sprše?
+Co každý googlí, ale nikdo to nepřizná?
+Která aplikace ti sežere nejvíc času?
+Co ti vždycky dojde v tu nejhorší chvíli?
+Co lidi nejčastěji ztratí na festivalu?
+Co musíš mít s sebou na festival?
+Kterého zvířete se lidi nejvíc bojí?
+Kdybys mohl být na den zvíře, jaké?
+Jaké jméno dává Čech psovi?
+Jaké jméno dává Čech kočce?
+Jakou superschopnost by chtěl každý?
+Který český film zná každý nazpaměť?
+Která pohádka nesmí chybět na Vánoce?
+Nejslavnější Čech všech dob?
+Se kterou českou celebritou bys šel na pivo?
+Který český politik by nejrychleji umřel v Hunger Games?
+Co lidi dostanou k Vánocům a nechtějí to?
+Co Čech na Vánoce sní jako první z cukroví?
+Co kupují chlapi ženám na poslední chvíli?
+Co chlap nikdy nepřizná?
+Co holka nikdy nepřizná?
+Na co chlapi myslí nejčastěji?
+Co by nemělo zaznít na svatbě?
+Co se vždycky stane na české svatbě?
+Co je nejhorší vzkaz, co ti může přijít od bývalé nebo bývalého?
+Co říkáš policajtovi, když tě zastaví?
+Co by sis nikdy nenechal vytetovat?
+Kam si lidi nejčastěji nechávají dělat tetování?
+Jaké tetování má každý druhý?
+Co je typický příznak, že stárneš?
+V kolika letech je člověk starý?
+Kolik piv je „jedno pivo“?
+V kolik hodin se jde domů z dobré party?
+Co uděláš, když někdo řekne „jedno a jdu“?
+Jaké je nejoblíbenější české pivo?
+Co je nejlepší topping na pizzu?
+Co na pizzu rozhodně nepatří?
+Co si dáš v Mekáči?
+S čím si dáváš smažák?
+Jaká barva auta je nejčastější?

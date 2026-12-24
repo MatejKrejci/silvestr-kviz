@@ -1,0 +1,59 @@
+# Silvestrovský kvíz
+
+Pět kol: 100 Čechů, Krillion, Počítací, Normální kvíz, Osobní otázky. Televize (notebook) vede hru, všichni hrajou z mobilu.
+
+- `tv.html` otevři na notebooku u televize
+- `index.html` otevřou hráči z QR kódu
+
+## 1. Firebase (zdarma, plán Spark)
+
+Použij soukromý Google účet, ne firemní.
+
+1. Na https://console.firebase.google.com dej **Create project**. Google Analytics vypni.
+2. V menu **Databases & Storage → Realtime Database** dej **Create database**, oblast **Belgium (europe-west1)**, režim **locked**. (Pozor, ne Firestore.)
+3. V záložce **Rules** smaž, co tam je, vlož obsah `firebase-pravidla.json` a dej **Publish**.
+4. V **Project settings** dole u **Your apps** klikni na ikonu webu `</>`, aplikaci nějak pojmenuj a zkopíruj `firebaseConfig`.
+5. Vlož ho do `js/config.js` místo `null`. Musí v něm být řádek `databaseURL`. Když chybí, najdeš adresu nahoře na stránce Realtime Database.
+
+`apiKey` v tomhle configu není heslo a ve veřejném repu být může.
+
+## 2. GitHub Pages
+
+1. Na https://github.com/new založ na soukromém účtu **veřejné** repo, třeba `silvestr-kviz`.
+2. Klikni na **uploading an existing file**, otevři složku `silvestr-kviz` ve Finderu, označ všechno uvnitř a přetáhni to do okna. Pak **Commit changes**. `index.html` musí být v repu úplně nahoře, ne v podsložce.
+3. **Settings → Pages → Deploy from a branch → main, / (root) → Save**.
+4. Do deseti minut to běží na `https://TVOJE-JMENO.github.io/NAZEV-REPA/tv.html`.
+
+## 3. Vlastní otázky
+
+Soubory ve složce `otazky/`, jedna otázka na řádek:
+
+| Soubor | Zápis |
+|---|---|
+| `sto-cechu.txt` | `Otázka?` |
+| `krillion.txt` | `Otázka? = odpověď / jiný zápis \| další odpověď \| další` |
+| `pocitaci.txt` | `Otázka? = číslo \| jednotka \| vysvětlení` |
+| `kviz.txt` | `Otázka? = odpověď / jiný zápis \| zajímavost` |
+
+Kolem ` = ` a ` / ` musí být mezery. Háčky, velká písmena a drobné překlepy appka odpustí sama. Když řádek napíšeš špatně, TV v lobby ukáže soubor a číslo řádku.
+
+Na GitHubu jde soubor upravit i přímo v prohlížeči: otevři ho, klikni na tužku a dej **Commit changes**.
+
+## 4. Ovládání u televize
+
+- **Mezerník** posouvá hru dál. Běžící otázku ukončíš jen tlačítkem, ať ji nikdo neutne omylem.
+- **Pauza** (tlačítko nebo klávesa P) jde dát kdykoliv. Čas zamrzne a otázka se schová na TV i mobilech. Mezerník pokračuje.
+- **Kontrola odpovědí:** klikni na dvě skupiny a sloučí se, klik na jméno ho oddělí, tlačítkem uznáš nebo neuznáš.
+- **Zpět a opravit** vrátí poslední vyhodnocení, body se přepočítají.
+- **Jiná otázka** vymění otázku, která se nepovedla.
+- Komu spadne mobil, naskenuje QR znovu a zadá stejné jméno. Body mu zůstanou.
+- TV jde kdykoliv obnovit, hra pokračuje, kde byla.
+- Po hře dej **Smazat data hry z databáze**, zmizí jména i osobní otázky.
+
+## Zkouška bez Firebase
+
+    npm start
+
+a otevři http://localhost:8000/tv.html. Dokud je v `js/config.js` `null`, běží demo: hráče otevírej jako další záložky stejného prohlížeče.
+
+Testy pravidel a otázek: `npm test`

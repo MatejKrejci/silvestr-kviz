@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "hry": {
+      "$kod": {
+        ".read": "$kod.matches(/^[A-Z]{4}$/)",
+        ".write": "$kod.matches(/^[A-Z]{4}$/)",
+        "hraci": { "$pid": { "jmeno": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" } } },
+        "osobni": { "$pid": {
+          "otazka": { ".validate": "newData.isString() && newData.val().length <= 160" },
+          "odpoved": { ".validate": "newData.isString() && newData.val().length <= 80" } } },
+        "odpovedi": { "$q": { "$pid": { "v": { ".validate": "newData.isString() && newData.val().length <= 80" } } } }
+      }
+    }
+  }
+}
