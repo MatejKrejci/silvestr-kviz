@@ -24,7 +24,7 @@ export const KOLA = {
   },
   osobni: {
     nazev: 'Osobní otázky', soubor: null, cas: 20, vstup: 'text',
-    pravidla: ['Otázky jste napsali vy. Autor té svojí neodpovídá.', 'Uhodneš? 100 bodů. Autor bere tím víc, čím víc lidí to ví, ale když to ví všichni nebo nikdo, má nulu.'],
+    pravidla: ['Otázky jste napsali vy. Autor té svojí neodpovídá.', 'Uhodneš? 100 bodů. Autor bere 100 za každého, kdo to ví, ale když to ví všichni nebo nikdo, má nulu.'],
     pijes: 'Netrefíš se? Piješ. Neví to nikdo? Pije jen autor.',
   },
 };
@@ -58,7 +58,7 @@ export function vyhodnot(typ, q, odpovedi, hraci) {
     const i = najdi(o.v, uznane(q));
     if (i < 0) { zbytek.push(o); continue; }
     if (!podle.has(i)) podle.set(i, { label: uznane(q)[i][0], ok: true, members: [] });
-    podle.get(i).members.push({ ...o, sam: true });      // trefil to sám, bez uznání hostitelem
+    podle.get(i).members.push(o);
   }
   const dobre = [...podle.values()].sort((a, b) => b.members.length - a.members.length);
   return { skupiny: [...dobre, ...seskup(zbytek).map(g => ({ ...g, ok: false }))], bez };
@@ -124,9 +124,8 @@ export function oboduj(typ, r, autor) {
     for (const p of r.bez) dej(p, 0, nOk > 0, 'Bez odpovědi');
     if (autor) {
       if (nOk === 0) dej(autor, 0, true, 'Nikdo to nevěděl');
-      // nulu za moc lehkou otázku dostane, jen když to všichni napsali přesně: uznáním odpovědi hostitel autorovi body nikdy nesebere
-      else if (nOk === nVse && spravne.every(g => g.members.every(m => m.sam))) dej(autor, 0, false, 'Věděli to všichni, moc lehké');
-      else dej(autor, Math.min(100, Math.max(10, Math.round(100 * nOk / Math.max(1, nVse - 1) / 10) * 10)), false, `Vědělo to ${nOk} z ${nVse}`);
+      else if (nOk === nVse) dej(autor, 0, false, 'Věděli to všichni, moc lehké');
+      else dej(autor, 100 * nOk, false, `Vědělo to ${nOk} z ${nVse}`);
     }
     return out;
   }

@@ -49,7 +49,7 @@ Na GitHubu jde soubor upravit i přímo v prohlížeči: otevři ho, klikni na t
 - **Ukončit hru** předčasně jde z pauzy. Vyhlásí se vítěz podle dosavadních bodů, rozehraná otázka se nezapočítá.
 - **Kontrola odpovědí:** klikni na dvě skupiny a sloučí se, v označené skupině klikni na jméno a oddělí se, tlačítkem uznáš nebo neuznáš.
 - **Změna odpovědi:** kdo už odeslal, může dát na mobilu **Změnit odpověď**, dokud běží čas. Když mají odesláno všichni, otázka se zavře za 3 sekundy. Kdo zrovna přepisuje, na toho se počká, nejdýl do konce času.
-- **Body autora osobní otázky:** když všichni napíšou odpověď přesně, má nulu. Když některou odpověď uznáš ručně ty, o body nepřijde.
+- **Body autora osobní otázky:** 100 za každou správnou odpověď včetně těch, co uznáš ručně. Když to ví všichni nebo nikdo, má nulu.
 - **Opravit odpovědi** vrátí poslední vyhodnocení, body se přepočítají.
 - **Upravit body** (po otázce, po kole i na konci) přepíše komukoliv celkový součet.
 - **Jiná otázka** vymění otázku, která se nepovedla.

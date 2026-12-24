@@ -98,7 +98,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 let koncept = null;       // rozepsaná osobní otázka přežije překreslení, třeba když hostitel mění výběr kol
 const formularOsobni = () => `<form class="karta" id="osobni"><h2>Tvoje osobní otázka</h2>
-  <p>Něco o tobě, co ví co nejvíc lidí tady, <b>ale ne všichni</b>. Když to neví nikdo nebo to ví každý, máš nulu.</p>
+  <p>Něco o tobě, co ví co nejvíc lidí tady, <b>ale ne všichni</b>. Za každého, kdo to ví, máš 100 bodů. Když to neví nikdo nebo to ví každý, máš nulu.</p>
   <label for="oq">Otázka</label><textarea id="oq" maxlength="160" rows="3" required placeholder="Kde jsem loni ztratil/a občanku?">${esc((koncept || mojeOsobni)?.otazka)}</textarea>
   <label for="oa">Správná odpověď, krátce</label><input id="oa" maxlength="80" required autocomplete="off" value="${esc((koncept || mojeOsobni)?.odpoved)}">
   <button>Uložit otázku</button></form>`;

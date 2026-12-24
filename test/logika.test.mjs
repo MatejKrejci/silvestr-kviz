@@ -60,18 +60,15 @@ test('Osobní: autor bere podle toho, kolik lidí to ví, ale ne všichni a ne n
   const q = { odpovedi: [['Brno']] }, h = [...'abcde'];
   const kolo = o => oboduj('osobni', vyhodnot('osobni', q, od(o), h), 'x');
   const vetsina = kolo({ a: 'brno', b: 'Brno', c: 'brno', d: 'brno', e: 'Praha' });
-  assert.deepEqual([vetsina.x.b, vetsina.x.p, vetsina.a.b, vetsina.e.p], [100, false, 100, true]);
-  assert.equal(kolo({ a: 'brno', b: 'x', c: 'y', d: 'z', e: 'Praha' }).x.b, 30);
+  assert.deepEqual([vetsina.x.b, vetsina.x.p, vetsina.a.b, vetsina.e.p], [400, false, 100, true]);
+  assert.equal(kolo({ a: 'brno', b: 'x', c: 'y', d: 'z', e: 'Praha' }).x.b, 100);
   const vsichni = kolo({ a: 'brno', b: 'brno', c: 'brno', d: 'brno', e: 'brno' });
   assert.deepEqual([vsichni.x.b, vsichni.x.p], [0, false]);
-  // hostitel uzná poslední špatnou odpověď: hráč dostane 100 a autor o body nesmí přijít
-  const r = vyhodnot('osobni', q, od({ a: 'brno', b: 'brno', c: 'brno', d: 'brno', e: 'v Brně na Lesné' }), h);
-  assert.equal(oboduj('osobni', r, 'x').x.b, 100); r.skupiny.find(g => !g.ok).ok = true;
-  const uznano = oboduj('osobni', r, 'x'); assert.deepEqual([uznano.e.b, uznano.x.b, uznano.x.p], [100, 100, false]);
-  for (let n = 1; n <= 5; n++) for (let dobre = 0; dobre < n; dobre++) {      // uznání autorovi nikdy neubere, ať hraje kolik chce lidí
-    const l = h.slice(0, n), s = vyhodnot('osobni', q, od(Object.fromEntries(l.map((p, i) => [p, i < dobre ? 'Brno' : `mimo ${'xyzuv'[i].repeat(6)}`]))), l);
-    for (let pred = oboduj('osobni', s, 'x').x.b, g; g = s.skupiny.find(y => !y.ok);) { g.ok = true; const po = oboduj('osobni', s, 'x').x.b; assert.ok(po >= pred && po <= 100, `${n} lidí, ${dobre} dobře: ${pred} -> ${po}`); pred = po; }
-  }
+  // čtyři hráči: jeden správně, druhého hostitel uzná, třetí špatně. Po uznání i třetího to ví všichni, takže nula
+  const r = vyhodnot('osobni', q, od({ a: 'Brno', b: 'na Lesné v Brně', c: 'Praha' }), [...'abc']), autor = () => oboduj('osobni', r, 'x').x.b;
+  assert.equal(autor(), 100);
+  r.skupiny.find(g => /Lesné/.test(g.label)).ok = true; assert.equal(autor(), 200); assert.equal(oboduj('osobni', r, 'x').b.b, 100);
+  r.skupiny.find(g => !g.ok).ok = true; assert.equal(autor(), 0);
   const nikdo = kolo({ a: 'Praha' });
   assert.deepEqual([nikdo.x.b, nikdo.x.p, nikdo.a.p], [0, true, false]);
 });
