@@ -1,5 +1,6 @@
 # 100 ČECHŮ: jedna otázka na řádek. Správná odpověď není, vyhrává ta nejčastější.
 # Řádky s # na začátku se ignorují.
+# Hvězdička na začátku = málo možností, losuje se i v režimu „malá parta“.
 
 Co si lidi nejčastěji zapomenou doma?
 Na co se vymlouváš, když přijdeš pozdě?
@@ -23,7 +24,7 @@ Co je první věc, která tě napadne, když se řekne Ostrava?
 Co je první věc, která tě napadne, když se řekne Slovensko?
 Co si cizinci představí, když se řekne Česko?
 Co si Čech vždycky bere s sebou k moři?
-Kam jezdí Češi nejčastěji k moři?
+* Kam jezdí Češi nejčastěji k moři?
 Co Češi kradou z hotelů?
 Co si vezmeš na pustý ostrov?
 Co bys zachránil jako první z hořícího bytu, kromě lidí a zvířat?
@@ -38,7 +39,7 @@ Co je největší turn-off na prvním rande?
 Čeho si všimneš na druhém člověku jako první?
 Co lidi nejčastěji lžou na Tinderu?
 Co má na profilovce na Tinderu každý druhý chlap?
-Kde mají lidi nejradši sex, když nepočítáš postel?
+* Kde mají lidi nejradši sex, když nepočítáš postel?
 Co lidi říkají, když nechtějí mít sex?
 Co člověka spolehlivě vyruší při sexu?
 Co lidi schovávají v nočním stolku?
@@ -51,7 +52,7 @@ Co Čech dělá v neděli odpoledne?
 Typické nedělní jídlo u nás doma?
 Nejhorší jídlo ze školní jídelny?
 Nejlepší jídlo ze školní jídelny?
-Na jaký předmět ve škole vzpomínáš nejhůř?
+* Na jaký předmět ve škole vzpomínáš nejhůř?
 Na co se student vymlouvá, když neodevzdá práci?
 Co student dělá místo učení?
 Co jí student na konci měsíce?
@@ -65,7 +66,7 @@ Která aplikace ti sežere nejvíc času?
 Co ti vždycky dojde v tu nejhorší chvíli?
 Co lidi nejčastěji ztratí na festivalu?
 Co musíš mít s sebou na festival?
-Kterého zvířete se lidi nejvíc bojí?
+* Kterého zvířete se lidi nejvíc bojí?
 Kdybys mohl být na den zvíře, jaké?
 Jaké jméno dává Čech psovi?
 Jaké jméno dává Čech kočce?
@@ -86,16 +87,58 @@ Co se vždycky stane na české svatbě?
 Co je nejhorší vzkaz, co ti může přijít od bývalé nebo bývalého?
 Co říkáš policajtovi, když tě zastaví?
 Co by sis nikdy nenechal vytetovat?
-Kam si lidi nejčastěji nechávají dělat tetování?
+* Kam si lidi nejčastěji nechávají dělat tetování?
 Jaké tetování má každý druhý?
 Co je typický příznak, že stárneš?
 V kolika letech je člověk starý?
-Kolik piv je „jedno pivo“?
-V kolik hodin se jde domů z dobré party?
+* Kolik piv je „jedno pivo“?
+* V kolik hodin se jde domů z dobré party?
 Co uděláš, když někdo řekne „jedno a jdu“?
-Jaké je nejoblíbenější české pivo?
+* Jaké je nejoblíbenější české pivo?
 Co je nejlepší topping na pizzu?
 Co na pizzu rozhodně nepatří?
-Co si dáš v Mekáči?
-S čím si dáváš smažák?
-Jaká barva auta je nejčastější?
+* Co si dáš v Mekáči?
+* S čím si dáváš smažák?
+* Jaká barva auta je nejčastější?
+
+# Málo možností: ať se potkáte i ve třech
+* Napiš měsíc v roce
+* Který měsíc v roce je nejhorší?
+* Ve kterém měsíci se podle tebe rodí nejvíc dětí?
+* Napiš znamení zvěrokruhu
+* Které znamení zvěrokruhu je nejotravnější?
+* Které znamení zvěrokruhu je nejlepší v posteli?
+* Který den v týdnu je nejhorší?
+* Který den v týdnu se nejlíp paří, kromě soboty?
+* Které roční období je nejlepší?
+* Napiš číslo od 1 do 10
+* Napiš číslo, které padne na kostce
+* Napiš písmeno od A do F
+* Napiš barvu duhy
+* Kámen, nůžky, nebo papír?
+* Na který světadíl by ses chtěl podívat?
+* Bez kterého z pěti smyslů by ses nejspíš obešel?
+* Který prst na ruce je nejdůležitější?
+* Která planeta kromě Země je nejlepší?
+* Který soused Česka je nejsympatičtější?
+* Které krajské město je nejhezčí, když nepočítáš Prahu?
+* Na kolikátém rande je normální první sex?
+* Kolik minut by měl trvat dobrý sex?
+* Kolik bývalých je ve 24 tak akorát?
+* Kolik dětí by chtěl mít průměrný Čech?
+* Která barva vlasů je nejvíc sexy?
+* Která barva očí je nejhezčí?
+* Jaká barva spodního prádla je nejvíc sexy?
+* Kolikátý panák už je moc?
+* Kolikátého ledna lidi poruší novoroční předsevzetí?
+* V kolik hodin na Silvestra usne první člověk?
+* Jaký alkohol je nejlepší na panáky?
+* Pivo, víno, nebo tvrdý?
+* Která sociální síť je nejhorší?
+* Jakou značku mobilu má nejvíc lidí?
+* Který fastfood je nejlepší?
+* Jaká příchuť chipsů je nejlepší?
+* Co patří k řízku jako příloha?
+* Kdo je nejlepší postava z Přátel?
+* Která kolej v Bradavicích je nejlepší?
+* Kolik hodin spánku člověk potřebuje?

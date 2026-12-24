@@ -86,6 +86,15 @@ test('soubory s otázkami jsou v pořádku', () => {
     }
   }
 });
+test('otázky pro malou partu', () => {
+  for (const t of ['sto', 'krillion']) {
+    const { otazky } = nacti(t), mala = otazky.filter(q => q.mala);
+    assert.ok(mala.length >= 40 && mala.length < otazky.length, `${t}: ${mala.length} z ${otazky.length}`);
+    assert.ok(otazky.every(q => !q.text.startsWith('*')), 'hvězdička nepatří do textu');
+    assert.ok(mala.some(q => /měsíc v roce/.test(q.text)) && mala.some(q => /znamení zvěrokruhu/.test(q.text)));
+  }
+  assert.equal(nactiOtazky('sto', '* A?').otazky[0].id, nactiOtazky('sto', 'A?').otazky[0].id);
+});
 test('losování neopakuje, dokud je z čeho brát', () => {
   const o = Array.from({ length: 10 }, (_, i) => ({ id: String(i) }));
   const v = vylosuj(o, 5, new Set(['0', '1', '2', '3', '4']));

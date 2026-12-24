@@ -49,6 +49,7 @@ function nova() {
 
 // ---------- stav ----------
 const kola = () => PORADI.filter(t => !hra.vyber || hra.vyber.includes(t));      // vyber: null = všechna kola
+const zasobaPro = t => hra.nastaveni[t].mala ? zasoba[t].filter(x => x.mala) : zasoba[t];      // „malá parta“ losuje jen otázky s málo možnostmi
 const cekaNaOtazky = () => kola().join() === 'osobni' && !Object.entries(osobni).some(([p, o]) => hraci[p] && o.otazka && o.odpoved);
 const typ = () => kola()[hra.ki];
 const q = () => hra.otazky?.[hra.qi];
@@ -109,7 +110,7 @@ function zacniKolo() {
     hra.osobniZavreno = true;
     hra.otazky = vylosuj(Object.entries(osobni).filter(([p, o]) => hraci[p] && o.otazka && o.odpoved)
       .map(([p, o]) => ({ id: p, text: o.otazka, odpovedi: [[o.odpoved, ...o.odpoved.split(/\s+nebo\s+|\s*\/\s*/)]], autor: p })), 99);
-  } else hra.otazky = vylosuj(zasoba[typ()], hra.nastaveni[typ()].n, hrane);
+  } else hra.otazky = vylosuj(zasobaPro(typ()), hra.nastaveni[typ()].n, hrane);
   hra.qi = 0;
   if (!hra.otazky.length) return poKole();
   spustOtazku();
@@ -149,7 +150,12 @@ const akce = {
   },
   pocet(t, smer) {
     if (hra.faze !== 'lobby') return;
-    const N = hra.nastaveni[t]; N.n = Math.min(zasoba[t].length, 50, Math.max(1, N.n + (smer === 'vic' ? 1 : -1)));
+    const N = hra.nastaveni[t]; N.n = Math.min(zasobaPro(t).length, 50, Math.max(1, N.n + (smer === 'vic' ? 1 : -1)));
+    zmena();
+  },
+  parta(t, mala) {
+    if (hra.faze !== 'lobby') return;
+    const N = hra.nastaveni[t]; N.mala = !!mala; N.n = Math.min(N.n, zasobaPro(t).length);
     zmena();
   },
   /** Ruční oprava bodů. Okno je mimo #app, takže ho nesmaže překreslení, když se zrovna někdo připojí. */
@@ -190,7 +196,7 @@ const akce = {
   vymen() {
     if (typ() === 'osobni') { if (hra.qi + 1 >= hra.otazky.length) { hra.otazky.splice(hra.qi, 1); return poKole(); } hra.otazky.splice(hra.qi, 1); return spustOtazku(); }
     const pouzite = new Set(hra.otazky.map(x => x.id));
-    const [jina] = vylosuj(zasoba[typ()].filter(x => !pouzite.has(x.id)), 1, hrane);
+    const [jina] = vylosuj(zasobaPro(typ()).filter(x => !pouzite.has(x.id)), 1, hrane);
     if (jina) { hra.otazky[hra.qi] = jina; spustOtazku(); }
   },
   zpet() { hra.log.pop(); hra.faze = 'kontrola'; zmena(); },
@@ -284,9 +290,10 @@ document.fonts?.ready.then(vejdiSe);
 
 /** Kartička kola v lobby: klik na název vybírá kolo, − a + mění počet otázek. */
 function volba(t) {
-  const je = !!hra.vyber?.includes(t), n = hra.nastaveni[t].n, K = KOLA[t].nazev;
+  const je = !!hra.vyber?.includes(t), { n, mala } = hra.nastaveni[t], K = KOLA[t].nazev;
   return `<div class="volba ${je ? 'ano' : hra.vyber ? 'ne' : ''}"><button aria-pressed="${je}" data-a="vyber:${t}">${K}</button>${t === 'osobni' ? '<p>od každého jedna</p>'
-    : `<p><button data-a="pocet:${t}:min" aria-label="${K}: míň otázek" ${n <= 1 ? 'disabled' : ''}>−</button><span><b>${n}</b> ${n === 1 ? 'otázka' : n < 5 ? 'otázky' : 'otázek'}</span><button data-a="pocet:${t}:vic" aria-label="${K}: víc otázek" ${n >= Math.min(50, zasoba[t].length) ? 'disabled' : ''}>+</button></p>`}</div>`;
+    : `<p><button data-a="pocet:${t}:min" aria-label="${K}: míň otázek" ${n <= 1 ? 'disabled' : ''}>−</button><span><b>${n}</b> ${n === 1 ? 'otázka' : n < 5 ? 'otázky' : 'otázek'}</span><button data-a="pocet:${t}:vic" aria-label="${K}: víc otázek" ${n >= Math.min(50, zasobaPro(t).length) ? 'disabled' : ''}>+</button></p>`}${zasoba[t]?.some(x => x.mala)
+    ? `<p class="parta">${['náhodné', 'malá parta'].map((x, i) => `<button aria-pressed="${!!mala === !!i}" aria-label="${K}: ${x}" data-a="parta:${t}:${i}">${x}</button>`).join('')}</p>` : ''}</div>`;
 }
 
 function lobby() {
@@ -295,12 +302,12 @@ function lobby() {
   <div class="hlavni"><h1>Silvestrovský kvíz</h1>
     <div class="menu"><div class="nadpis"><h2>Co hrajeme?</h2><button class="${hra.vyber ? 'druhe' : ''}" aria-pressed="${!hra.vyber}" data-a="vyber:vse">Všechna kola</button></div>
       <div class="kola">${PORADI.map(volba).join('')}</div>
-      <p class="napoveda">${cekaNaOtazky() ? 'Nejdřív musí aspoň jeden hráč napsat na mobilu svoji otázku.' : hra.vyber ? 'Kliknutím na název přidáš další kolo nebo ho zase zrušíš.' : 'Chcete jen některé kolo? Klikni na jeho název.'}</p></div>
+      <p class="napoveda">${cekaNaOtazky() ? 'Nejdřív musí aspoň jeden hráč napsat na mobilu svoji otázku.' : hra.vyber ? 'Kliknutím na název přidáš další kolo nebo ho zase zrušíš.' : 'Chcete jen některé kolo? Klikni na jeho název.'} ${kola().some(t => hra.nastaveni[t].mala) ? 'Malá parta losuje otázky s málo možnostmi, ať se spíš potkáte.' : ''}</p></div>
     ${jeDemo ? '<p class="varovani">Demo režim: funguje jen mezi záložkami tohohle prohlížeče. Pro mobily doplň Firebase do js/config.js.</p>' : ''}
     <h2>${l.length ? `Ve hře: ${l.length}` : 'Naskenuj kód a zadej jméno'}</h2>
     <ul class="lidi">${l.map(([p, h]) => `<li class="${h.online ? '' : 'pryc'}">${esc(h.jmeno)}${kola().includes('osobni') ? `<small>${osobni[p]?.otazka ? 'otázka ✓' : 'chybí otázka'}</small>` : ''}<button class="x" data-a="vyhod:${p}" aria-label="Vyhodit ${esc(h.jmeno)}">×</button></li>`).join('')}</ul>
     <details ${hra.otevreno ? 'open' : ''}><summary>Čas na odpověď a zásoba</summary><table class="nast"><tr><th>Kolo</th><th>Sekund</th><th>V zásobě</th></tr>
-      ${PORADI.map(t => `<tr><td>${KOLA[t].nazev}</td><td><input type="number" min="5" max="600" data-n="${t}:cas" value="${N[t].cas}"></td><td>${zasoba[t] ? `${zasoba[t].length} (${zasoba[t].filter(x => !hrane.has(x.id)).length} nehraných)` : 'od hráčů'}</td></tr>`).join('')}</table></details>
+      ${PORADI.map(t => `<tr><td>${KOLA[t].nazev}</td><td><input type="number" min="5" max="600" data-n="${t}:cas" value="${N[t].cas}"></td><td>${zasoba[t] ? `${zasoba[t].length} (${zasoba[t].filter(x => !hrane.has(x.id)).length} nehraných)${zasoba[t].some(x => x.mala) ? `, pro malou partu ${zasoba[t].filter(x => x.mala).length}` : ''}` : 'od hráčů'}</td></tr>`).join('')}</table></details>
     ${chyby.length ? `<div class="varovani"><b>Chyby v souborech s otázkami (tyhle řádky se přeskočí):</b><br>${chyby.map(esc).join('<br>')}</div>` : ''}
     <div class="ovladani"><button data-a="dal" ${l.length && !cekaNaOtazky() ? '' : 'disabled'}>Začít hru</button><button class="druhe" data-a="cela">Celá obrazovka</button><button class="druhe" data-a="novaHra">Nový kód</button></div>
   </div></section>`;

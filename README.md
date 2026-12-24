@@ -30,7 +30,7 @@ Soubory ve složce `otazky/`, jedna otázka na řádek:
 
 | Soubor | Zápis |
 |---|---|
-| `sto-cechu.txt` | `Otázka?` |
+| `sto-cechu.txt` | `Otázka?` nebo `* Otázka?` (hvězdička = málo možností, pro malou partu) |
 | `krillion.txt` | `Otázka? = odpověď / jiný zápis \| další odpověď \| další` |
 | `pocitaci.txt` | `Otázka? = číslo \| jednotka \| vysvětlení` |
 | `kviz.txt` | `Otázka? = odpověď / jiný zápis \| zajímavost` |
@@ -42,6 +42,7 @@ Na GitHubu jde soubor upravit i přímo v prohlížeči: otevři ho, klikni na t
 ## 4. Ovládání u televize
 
 - **Co hrajeme?** Na úvodní obrazovce vyber jedno kolo, víc kol, nebo nech všechna. Počet otázek měníš tlačítky − a + (nová hra začíná na 5), čas níž v **Čas na odpověď a zásoba**.
+- **Náhodné / malá parta** u 100 Čechů a Krillionu: malá parta losuje jen otázky s málo možnostmi (měsíce, znamení, dny), aby se lidi potkali. V Krillionu to pozná appka sama podle počtu odpovědí (do 14), ve 100 Čechů podle hvězdičky na začátku řádku.
 - **Další hra se stejnými lidmi** na konci vrátí všechny do lobby, nikdo nemusí znovu skenovat kód. Body jedou od nuly.
 - **Mezerník** posouvá hru dál. Běžící otázku ukončíš jen tlačítkem, ať ji nikdo neutne omylem.
 - **Pauza** (tlačítko nebo klávesa P) jde dát kdykoliv. Čas zamrzne a otázka se schová na TV i mobilech. Mezerník pokračuje.

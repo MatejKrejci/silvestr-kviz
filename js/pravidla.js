@@ -30,6 +30,9 @@ export const KOLA = {
 };
 export const PORADI = ['sto', 'krillion', 'pocitaci', 'kviz', 'osobni'];
 
+/** Krillion s nejvýš tolika možnostmi je „pro malou partu“: je velká šance, že se lidi potkají. */
+const MALO_MOZNOSTI = 14;
+
 const uznane = q => (q.odpovedi || []);
 
 /**
@@ -131,7 +134,7 @@ export function oboduj(typ, r, autor) {
 
 /**
  * Soubor s otázkami: jedna otázka na řádek, # je komentář.
- *   sto-cechu:  Otázka?
+ *   sto-cechu:  Otázka?          (* na začátku = málo možností, hodí se pro malou partu)
  *   krillion:   Otázka? = odpověď / jiný zápis | odpověď | …
  *   pocitaci:   Otázka? = číslo | jednotka | vysvětlení
  *   kviz:       Otázka? = odpověď / jiný zápis | zajímavost
@@ -142,13 +145,13 @@ export function nactiOtazky(typ, text) {
     const l = radek.trim();
     if (!l || l.startsWith('#')) return;
     const chyba = c => chyby.push(`${KOLA[typ].soubor}, řádek ${i + 1}: ${c}`);
-    if (typ === 'sto') return otazky.push({ id: norm32(l), text: l });
+    if (typ === 'sto') { const text = l.replace(/^\*\s*/, ''); return otazky.push({ id: norm32(text), text, mala: text !== l }); }
     const j = l.indexOf(' = ');
     if (j < 0) return chyba('chybí „ = “ mezi otázkou a odpovědí');
     const q = { id: norm32(l.slice(0, j)), text: l.slice(0, j).trim() };
     const casti = l.slice(j + 3).split('|').map(s => s.trim());
     const alts = s => s.split(' / ').map(x => x.trim()).filter(Boolean);
-    if (typ === 'krillion') q.odpovedi = casti.map(alts).filter(a => a.length);
+    if (typ === 'krillion') { q.odpovedi = casti.map(alts).filter(a => a.length); q.mala = q.odpovedi.length <= MALO_MOZNOSTI; }
     if (typ === 'kviz') { q.odpovedi = [alts(casti[0])]; q.info = casti[1] || ''; }
     if (typ === 'pocitaci') {
       q.cislo = cislo(casti[0]); q.jednotka = casti[1] || ''; q.info = casti[2] || '';
