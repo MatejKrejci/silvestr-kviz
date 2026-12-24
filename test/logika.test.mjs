@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { norm, preklepy, najdi, seskup, cislo, slovy, fmt } from '../js/text.js';
-import { KOLA, vyhodnot, oboduj, nactiOtazky, vylosuj } from '../js/pravidla.js';
+import { KOLA, vyhodnot, oboduj, zaTrefu, nactiOtazky, vylosuj } from '../js/pravidla.js';
 
 const od = o => Object.fromEntries(Object.entries(o).map(([p, v]) => [p, { v }]));
 const nacti = t => nactiOtazky(t, readFileSync(new URL(`../otazky/${KOLA[t].soubor}`, import.meta.url), 'utf8'));
@@ -60,10 +60,13 @@ test('Osobní: autor bere podle toho, kolik lidí to ví, ale ne všichni a ne n
   const q = { odpovedi: [['Brno']] }, h = [...'abcde'];
   const kolo = o => oboduj('osobni', vyhodnot('osobni', q, od(o), h), 'x');
   const vetsina = kolo({ a: 'brno', b: 'Brno', c: 'brno', d: 'brno', e: 'Praha' });
-  assert.deepEqual([vetsina.x.b, vetsina.x.p, vetsina.a.b, vetsina.e.p], [400, false, 100, true]);
-  assert.equal(kolo({ a: 'brno', b: 'x', c: 'y', d: 'z', e: 'Praha' }).x.b, 100);
+  assert.deepEqual([vetsina.x.b, vetsina.x.p, vetsina.a.b, vetsina.e.p], [320, false, 100, true]);
+  assert.equal(kolo({ a: 'brno', b: 'x', c: 'y', d: 'z', e: 'Praha' }).x.b, 80);
   const vsichni = kolo({ a: 'brno', b: 'brno', c: 'brno', d: 'brno', e: 'brno' });
   assert.deepEqual([vsichni.x.b, vsichni.x.p], [0, false]);
+  // hráčů celkem -> kolik za jednu trefu; maximum zůstává kolem 300
+  assert.deepEqual([3, 4, 5, 6, 7, 8, 10, 12, 13].map(n => zaTrefu(n - 1)), [100, 100, 100, 80, 60, 50, 40, 30, 30]);
+  for (let n = 5; n <= 20; n++) { const max = zaTrefu(n - 1) * (n - 2); assert.ok(max >= 250 && max <= 400, `${n} hráčů: ${max}`); }
   // čtyři hráči: jeden správně, druhého hostitel uzná, třetí špatně. Po uznání i třetího to ví všichni, takže nula
   const r = vyhodnot('osobni', q, od({ a: 'Brno', b: 'na Lesné v Brně', c: 'Praha' }), [...'abc']), autor = () => oboduj('osobni', r, 'x').x.b;
   assert.equal(autor(), 100);

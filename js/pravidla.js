@@ -24,7 +24,7 @@ export const KOLA = {
   },
   osobni: {
     nazev: 'Osobní otázky', soubor: null, cas: 20, vstup: 'text',
-    pravidla: ['Otázky jste napsali vy. Autor té svojí neodpovídá.', 'Uhodneš? 100 bodů. Autor bere 100 za každého, kdo to ví, ale když to ví všichni nebo nikdo, má nulu.'],
+    pravidla: ['Otázky jste napsali vy. Autor té svojí neodpovídá.', 'Uhodneš? 100 bodů. Autor bere body za každého, kdo to ví, dohromady nejvýš asi 300. Když to ví všichni nebo nikdo, má nulu.'],
     pijes: 'Netrefíš se? Piješ. Neví to nikdo? Pije jen autor.',
   },
 };
@@ -65,6 +65,9 @@ export function vyhodnot(typ, q, odpovedi, hraci) {
 }
 
 const KRILLION_BODY = [0, 100, 70, 50, 30];
+
+/** Kolik bere autor osobní otázky za jednu správnou odpověď: 100, ve víc lidech míň, aby nejvíc šlo dostat zhruba 300 (nejvýš to může vědět o jednoho míň, než kolik lidí hádá). */
+export const zaTrefu = hada => Math.min(100, Math.max(10, Math.round(300 / Math.max(1, hada - 1) / 10) * 10));
 
 /** Vrátí { pid: {b: body, p: pije, proc: text} } */
 export function oboduj(typ, r, autor) {
@@ -125,7 +128,7 @@ export function oboduj(typ, r, autor) {
     if (autor) {
       if (nOk === 0) dej(autor, 0, true, 'Nikdo to nevěděl');
       else if (nOk === nVse) dej(autor, 0, false, 'Věděli to všichni, moc lehké');
-      else dej(autor, 100 * nOk, false, `Vědělo to ${nOk} z ${nVse}`);
+      else dej(autor, zaTrefu(nVse) * nOk, false, `Vědělo to ${nOk} z ${nVse}, za každého ${zaTrefu(nVse)}`);
     }
     return out;
   }
