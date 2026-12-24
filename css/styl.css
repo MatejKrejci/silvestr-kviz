@@ -72,6 +72,7 @@ kbd { font: inherit; font-size: .75em; opacity: .7; }
 .lobby { display: grid; grid-template-columns: minmax(240px, 27vw) 1fr; gap: 4vw; align-items: start; }
 .lobby .hlavni { display: flex; flex-direction: column; gap: 1.1em; }
 .lobby h1 { font-size: 3.6em; } .lobby h2 { font-size: 1.4em; }
+.menu { display: grid; gap: .6em; } .menu > div { display: flex; flex-wrap: wrap; gap: .6em; } .menu button { font-size: .95em; }
 .vstup { text-align: center; }
 .qr { background: #fff; border-radius: 20px; padding: .6em; } .qr svg { display: block; width: 100%; height: auto; }
 .adresa { font-weight: 700; margin: .8em 0; overflow-wrap: anywhere; }

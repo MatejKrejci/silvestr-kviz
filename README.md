@@ -41,8 +41,11 @@ Na GitHubu jde soubor upravit i přímo v prohlížeči: otevři ho, klikni na t
 
 ## 4. Ovládání u televize
 
+- **Co hrajeme?** Na úvodní obrazovce vyber jedno kolo, víc kol, nebo nech všechna. Počet otázek a čas změníš v **Nastavení kol**.
+- **Další hra se stejnými lidmi** na konci vrátí všechny do lobby, nikdo nemusí znovu skenovat kód. Body jedou od nuly.
 - **Mezerník** posouvá hru dál. Běžící otázku ukončíš jen tlačítkem, ať ji nikdo neutne omylem.
 - **Pauza** (tlačítko nebo klávesa P) jde dát kdykoliv. Čas zamrzne a otázka se schová na TV i mobilech. Mezerník pokračuje.
+- **Ukončit hru** předčasně jde z pauzy. Vyhlásí se vítěz podle dosavadních bodů, rozehraná otázka se nezapočítá.
 - **Kontrola odpovědí:** klikni na dvě skupiny a sloučí se, klik na jméno ho oddělí, tlačítkem uznáš nebo neuznáš.
 - **Zpět a opravit** vrátí poslední vyhodnocení, body se přepočítají.
 - **Jiná otázka** vymění otázku, která se nepovedla.

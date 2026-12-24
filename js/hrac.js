@@ -96,10 +96,11 @@ async function neuspavej() {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && pid) neuspavej(); });
 
+let koncept = null;       // rozepsaná osobní otázka přežije překreslení, třeba když hostitel mění výběr kol
 const formularOsobni = () => `<form class="karta" id="osobni"><h2>Tvoje osobní otázka</h2>
   <p>Něco o tobě, co ví co nejvíc lidí tady, <b>ale ne všichni</b>. Když to neví nikdo nebo to ví každý, máš nulu.</p>
-  <label for="oq">Otázka</label><textarea id="oq" maxlength="160" rows="3" required placeholder="Kde jsem loni ztratil/a občanku?">${esc(mojeOsobni?.otazka)}</textarea>
-  <label for="oa">Správná odpověď, krátce</label><input id="oa" maxlength="80" required autocomplete="off" value="${esc(mojeOsobni?.odpoved)}">
+  <label for="oq">Otázka</label><textarea id="oq" maxlength="160" rows="3" required placeholder="Kde jsem loni ztratil/a občanku?">${esc((koncept || mojeOsobni)?.otazka)}</textarea>
+  <label for="oa">Správná odpověď, krátce</label><input id="oa" maxlength="80" required autocomplete="off" value="${esc((koncept || mojeOsobni)?.odpoved)}">
   <button>Uložit otázku</button></form>`;
 
 function osobniBlok() {
@@ -109,11 +110,12 @@ function osobniBlok() {
 }
 function osobniUdalosti() {
   const f = $('#osobni');
+  if (f) f.oninput = () => { koncept = { otazka: $('#oq').value, odpoved: $('#oa').value }; };
   if (f) f.onsubmit = async e => {
     e.preventDefault();
     const otazka = $('#oq').value.trim(), odpoved = $('#oa').value.trim();
     if (!otazka || !odpoved) return;
-    upravujeOsobni = false;
+    upravujeOsobni = false; koncept = null;
     await db.set(`osobni/${pid}`, { otazka, odpoved });
     obrazovka = ''; kresli();
   };
@@ -152,7 +154,7 @@ function kresli() {
     return osobniUdalosti();
   }
   if (f === 'kolo') {
-    app.innerHTML = `<p class="nad">Kolo ${stav.koloI} z ${stav.koloN}</p><h1 class="velke">${K.nazev}</h1>
+    app.innerHTML = `${stav.koloN > 1 ? `<p class="nad">Kolo ${stav.koloI} z ${stav.koloN}</p>` : ''}<h1 class="velke">${K.nazev}</h1>
       ${K.pravidla.map(r => `<p>${r}</p>`).join('')}<p class="pivko">${K.pijes}</p>${mojeOsobni ? '' : osobniBlok()}`;
     return osobniUdalosti();
   }
