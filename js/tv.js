@@ -41,8 +41,10 @@ async function start() {
 }
 
 function nova() {
+  // čas si TV pamatuje z minula, počet otázek začíná vždycky na pěti
+  const minule = nacti('kviz-nastaveni', {}), nastaveni = Object.fromEntries(PORADI.map(t => [t, { ...VYCHOZI[t], cas: minule[t]?.cas || VYCHOZI[t].cas }]));
   const P = 'ABCDEFHJKLMNPRSTUVXYZ';
-  return { kod: Array.from({ length: 4 }, () => P[Math.floor(Math.random() * P.length)]).join(''), faze: 'lobby', vyber: null, nastaveni: nacti('kviz-nastaveni', VYCHOZI), ki: 0, qi: 0, log: [] };
+  return { kod: Array.from({ length: 4 }, () => P[Math.floor(Math.random() * P.length)]).join(''), faze: 'lobby', vyber: null, nastaveni, ki: 0, qi: 0, log: [] };
 }
 
 // ---------- stav ----------
@@ -52,7 +54,7 @@ const typ = () => kola()[hra.ki];
 const q = () => hra.otazky?.[hra.qi];
 const qid = () => `${hra.ki}_${hra.qi}_${q().id}`;
 const jmeno = p => hraci[p]?.jmeno || hra.jmena?.[p] || '?';
-const soucty = () => { const b = {}; for (const l of hra.log) for (const [p, v] of Object.entries(l.vys)) b[p] = (b[p] || 0) + v.b; return b; };
+const soucty = () => { const b = {}; for (const l of hra.log) for (const [p, v] of Object.entries(l.vys)) b[p] = (b[p] || 0) + v.b; for (const [p, o] of Object.entries(hra.opravy || {})) b[p] = (b[p] || 0) + o; return b; };
 const loky = () => { const b = {}; for (const l of hra.log) for (const [p, v] of Object.entries(l.vys)) if (v.p) b[p] = (b[p] || 0) + 1; return b; };
 const maHrat = () => Object.keys(hraci).sort((a, b) => hraci[a].od - hraci[b].od).filter(p => p !== q()?.autor && (hraci[p].online || odpovedi[p]));
 
@@ -119,7 +121,7 @@ function dal() {
   if (hra.faze === 'lobby') {
     if (!Object.keys(hraci).length || cekaNaOtazky()) return;
     localStorage.setItem('kviz-nastaveni', JSON.stringify(hra.nastaveni));
-    hra.ki = 0; hra.log = []; hra.faze = 'kolo';
+    hra.ki = 0; hra.log = []; hra.opravy = {}; hra.faze = 'kolo';
   } else if (hra.faze === 'kolo') return zacniKolo();
   else if (hra.faze === 'otazka') return uzavri();
   else if (hra.faze === 'kontrola') { hra.log.push({ typ: typ(), vys: oboduj(typ(), hra.r, q().autor) }); hra.faze = 'vysledek'; }
@@ -142,8 +144,33 @@ const akce = {
   async znovu() {
     if (hra.faze !== 'konec') return;
     await Promise.all([db.remove('odpovedi'), hra.log.some(l => l.typ === 'osobni') && db.remove('osobni')]);
-    Object.assign(hra, { faze: 'lobby', ki: 0, qi: 0, log: [], otazky: null, r: null, osobniZavreno: false });
+    Object.assign(hra, { faze: 'lobby', ki: 0, qi: 0, log: [], opravy: {}, otazky: null, r: null, osobniZavreno: false });
     zmena();
+  },
+  pocet(t, smer) {
+    if (hra.faze !== 'lobby') return;
+    const N = hra.nastaveni[t]; N.n = Math.min(zasoba[t].length, 50, Math.max(1, N.n + (smer === 'vic' ? 1 : -1)));
+    zmena();
+  },
+  /** Ruční oprava bodů. Okno je mimo #app, takže ho nesmaže překreslení, když se zrovna někdo připojí. */
+  body() {
+    const b = soucty(), lidi = Object.keys({ ...hraci, ...b }).sort((x, y) => (b[y] || 0) - (b[x] || 0));
+    const d = document.createElement('dialog'); d.className = 'opravy';
+    d.innerHTML = `<form method="dialog"><h2>Upravit body</h2><p>Přepiš celkový součet a dej Uložit.</p>
+      <div>${lidi.map(p => `<label><span>${esc(jmeno(p))}</span><input type="number" step="any" data-p="${esc(p)}" value="${b[p] || 0}"></label>`).join('')}</div>
+      <div class="ovladani"><button value="ulozit">Uložit</button><button class="druhe" value="" formnovalidate>Zrušit</button></div></form>`;
+    d.addEventListener('close', () => {
+      if (d.returnValue === 'ulozit') {
+        hra.opravy ??= {};
+        for (const i of d.querySelectorAll('input')) {
+          const n = Math.round(Number(i.value)), p = i.dataset.p;
+          if (i.value !== '' && n !== (b[p] || 0)) hra.opravy[p] = (hra.opravy[p] || 0) + n - (b[p] || 0);
+        }
+        zmena();
+      }
+      d.remove();
+    });
+    document.body.append(d); d.showModal();
   },
   pauza() {
     if (['lobby', 'konec'].includes(hra.faze)) return;
@@ -182,7 +209,7 @@ const akce = {
     kresli();
   },
   oddel(i, j) {
-    const g = hra.r.skupiny[i]; if (g.members.length < 2) return akce.skupina(i);
+    const g = hra.r.skupiny[i]; if (vybrana !== i || g.members.length < 2) return akce.skupina(i);      // oddělit jde jen z označené skupiny, jinak by klik na jméno kazil slučování
     const [m] = g.members.splice(j, 1);
     hra.r.skupiny.push({ label: m.v, ok: g.ok, members: [m] }); vybrana = null; zmena();
   },
@@ -200,13 +227,12 @@ app.addEventListener('click', e => {
 });
 app.addEventListener('change', e => {
   const [t, k] = (e.target.dataset.n || '').split(':'); if (!t) return;
-  const max = k === 'n' ? 50 : 600, min = k === 'n' ? 1 : 5;
-  hra.nastaveni[t][k] = Math.min(max, Math.max(min, Math.round(Number(e.target.value)) || min));
+  hra.nastaveni[t][k] = Math.min(600, Math.max(5, Math.round(Number(e.target.value)) || 5));
   zmena();
 });
 addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.repeat || e.metaKey || e.ctrlKey) return;
-  if (!pripraveno) return;
+  if (!pripraveno || document.querySelector('dialog[open]')) return;
   if (e.key.toLowerCase() === 'p') return akce.pauza();
   if ([' ', 'Enter', 'ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); if (hra.pauza || !['lobby', 'otazka'].includes(hra.faze)) dal(); }   // běžící otázku jde ukončit jen tlačítkem
 });
@@ -256,23 +282,32 @@ function vejdiSe() {
 addEventListener('resize', vejdiSe);
 document.fonts?.ready.then(vejdiSe);
 
+/** Kartička kola v lobby: klik na název vybírá kolo, − a + mění počet otázek. */
+function volba(t) {
+  const je = !!hra.vyber?.includes(t), n = hra.nastaveni[t].n, K = KOLA[t].nazev;
+  return `<div class="volba ${je ? 'ano' : hra.vyber ? 'ne' : ''}"><button aria-pressed="${je}" data-a="vyber:${t}">${K}</button>${t === 'osobni' ? '<p>od každého jedna</p>'
+    : `<p><button data-a="pocet:${t}:min" aria-label="${K}: míň otázek" ${n <= 1 ? 'disabled' : ''}>−</button><span><b>${n}</b> ${n === 1 ? 'otázka' : n < 5 ? 'otázky' : 'otázek'}</span><button data-a="pocet:${t}:vic" aria-label="${K}: víc otázek" ${n >= Math.min(50, zasoba[t].length) ? 'disabled' : ''}>+</button></p>`}</div>`;
+}
+
 function lobby() {
   const l = Object.entries(hraci).sort((a, b) => a[1].od - b[1].od), N = hra.nastaveni;
   return `<section class="lobby"><div class="vstup"><div class="qr">${qr()}</div><p class="adresa">${esc(adresa().replace(/^https?:\/\//, '').replace(/\?.*/, ''))}</p><p>Kód hry</p><p class="kodhry">${hra.kod}</p></div>
   <div class="hlavni"><h1>Silvestrovský kvíz</h1>
-    <div class="menu"><h2>Co hrajeme?</h2><div>${[['vse', 'Všechna kola'], ...PORADI.map(t => [t, KOLA[t].nazev])].map(([t, n]) => { const je = t === 'vse' ? !hra.vyber : !!hra.vyber?.includes(t); return `<button class="${je ? '' : 'druhe'}" aria-pressed="${je}" data-a="vyber:${t}">${n}</button>`; }).join('')}</div>
-      <p class="napoveda">${cekaNaOtazky() ? 'Nejdřív musí aspoň jeden hráč napsat na mobilu svoji otázku.' : hra.vyber ? 'Kliknutím přidáš další kolo nebo ho zase zrušíš.' : 'Klikni na kolo, když chcete jen některé.'}</p></div>
+    <div class="menu"><div class="nadpis"><h2>Co hrajeme?</h2><button class="${hra.vyber ? 'druhe' : ''}" aria-pressed="${!hra.vyber}" data-a="vyber:vse">Všechna kola</button></div>
+      <div class="kola">${PORADI.map(volba).join('')}</div>
+      <p class="napoveda">${cekaNaOtazky() ? 'Nejdřív musí aspoň jeden hráč napsat na mobilu svoji otázku.' : hra.vyber ? 'Kliknutím na název přidáš další kolo nebo ho zase zrušíš.' : 'Chcete jen některé kolo? Klikni na jeho název.'}</p></div>
     ${jeDemo ? '<p class="varovani">Demo režim: funguje jen mezi záložkami tohohle prohlížeče. Pro mobily doplň Firebase do js/config.js.</p>' : ''}
     <h2>${l.length ? `Ve hře: ${l.length}` : 'Naskenuj kód a zadej jméno'}</h2>
     <ul class="lidi">${l.map(([p, h]) => `<li class="${h.online ? '' : 'pryc'}">${esc(h.jmeno)}${kola().includes('osobni') ? `<small>${osobni[p]?.otazka ? 'otázka ✓' : 'chybí otázka'}</small>` : ''}<button class="x" data-a="vyhod:${p}" aria-label="Vyhodit ${esc(h.jmeno)}">×</button></li>`).join('')}</ul>
-    <details ${hra.otevreno ? 'open' : ''}><summary>Nastavení kol</summary><table class="nast"><tr><th>Kolo</th><th>Otázek</th><th>Sekund</th><th>V zásobě</th></tr>
-      ${PORADI.map(t => `<tr><td>${KOLA[t].nazev}</td><td>${t === 'osobni' ? 'všechny' : `<input type="number" min="1" max="50" data-n="${t}:n" value="${N[t].n}">`}</td><td><input type="number" min="5" max="600" data-n="${t}:cas" value="${N[t].cas}"></td><td>${zasoba[t] ? `${zasoba[t].length} (${zasoba[t].filter(x => !hrane.has(x.id)).length} nehraných)` : 'od hráčů'}</td></tr>`).join('')}</table></details>
+    <details ${hra.otevreno ? 'open' : ''}><summary>Čas na odpověď a zásoba</summary><table class="nast"><tr><th>Kolo</th><th>Sekund</th><th>V zásobě</th></tr>
+      ${PORADI.map(t => `<tr><td>${KOLA[t].nazev}</td><td><input type="number" min="5" max="600" data-n="${t}:cas" value="${N[t].cas}"></td><td>${zasoba[t] ? `${zasoba[t].length} (${zasoba[t].filter(x => !hrane.has(x.id)).length} nehraných)` : 'od hráčů'}</td></tr>`).join('')}</table></details>
     ${chyby.length ? `<div class="varovani"><b>Chyby v souborech s otázkami (tyhle řádky se přeskočí):</b><br>${chyby.map(esc).join('<br>')}</div>` : ''}
     <div class="ovladani"><button data-a="dal" ${l.length && !cekaNaOtazky() ? '' : 'disabled'}>Začít hru</button><button class="druhe" data-a="cela">Celá obrazovka</button><button class="druhe" data-a="novaHra">Nový kód</button></div>
   </div></section>`;
 }
 app.addEventListener('toggle', e => { if (e.target.tagName === 'DETAILS') hra.otevreno = e.target.open; }, true);
 
+const tlBody = '<button class="druhe" data-a="body">Upravit body</button>';
 const tlPauza = '<button class="druhe" data-a="pauza">Pauza</button>';
 function pauza() {
   return `<section class="stred"><p class="nad">${KOLA[typ()].nazev}</p><h1 class="obri">Pauza</h1>
@@ -324,7 +359,7 @@ function kontrola() {
   const n = typ() === 'pocitaci';
   return `${hlavicka()}<section class="kontrola"><h2>${esc(q().text)}</h2>${spravne()}${skupiny(true)}
     ${hra.r.bez.length ? `<p class="info">Bez odpovědi: ${hra.r.bez.map(p => esc(jmeno(p))).join(', ')}</p>` : ''}</section>
-    <div class="ovladani"><button data-a="dal">Rozdat body</button>${klavesa}${tlPauza}${n ? '' : `<span class="napoveda">Klikni na dvě skupiny a sloučí se. Klik na jméno ho oddělí.${typ() === 'sto' ? '' : ' Tlačítkem uznáš nebo neuznáš.'}</span>`}</div>`;
+    <div class="ovladani"><button data-a="dal">Rozdat body</button>${klavesa}${tlPauza}${n ? '' : `<span class="napoveda">Klikni na dvě skupiny a sloučí se. V označené skupině klikni na jméno a oddělí se.${typ() === 'sto' ? '' : ' Tlačítkem uznáš nebo neuznáš.'}</span>`}</div>`;
 }
 
 function tabulka(vys) {
@@ -337,14 +372,14 @@ function vysledek() {
   return `${hlavicka()}<section class="vysledek"><div><h2>${esc(q().text)}</h2>${spravne()}
     ${a ? `<p class="info">${esc(jmeno(a))}: ${esc(vys[a]?.proc)} (+${vys[a]?.b || 0})</p>` : ''}
     <div class="pijou ${pijou.length ? '' : 'nikdo'}"><p>${pijou.length ? (pijou.length === 1 ? 'Pije' : 'Pijou') : 'Tentokrát nikdo nepije'}</p><h1>${pijou.map(p => esc(jmeno(p))).join(', ')}</h1></div></div>${tabulka(vys)}</section>
-    <div class="ovladani"><button data-a="dal">${hra.qi + 1 < hra.otazky.length ? 'Další otázka' : 'Konec kola'}</button>${klavesa}<button class="druhe" data-a="zpet">Zpět a opravit</button>${tlPauza}</div>`;
+    <div class="ovladani"><button data-a="dal">${hra.qi + 1 < hra.otazky.length ? 'Další otázka' : 'Konec kola'}</button>${klavesa}${typ() === 'pocitaci' ? '' : '<button class="druhe" data-a="zpet">Opravit odpovědi</button>'}${tlBody}${tlPauza}</div>`;
 }
 
 function zebricek() {
   const l = loky(), max = Math.max(0, ...Object.values(l)), kdo = Object.keys(l).filter(p => l[p] === max);
   return `<header><b>Pořadí po kole ${KOLA[typ()].nazev}</b><span class="pripoj">Kód ${hra.kod}</span></header><section class="poradi">${tabulka()}
     ${max ? `<p class="info">Nejvíc zatím pije: ${kdo.map(p => esc(jmeno(p))).join(', ')} (${max}×)</p>` : ''}</section>
-    <div class="ovladani"><button data-a="dal">${hra.ki + 1 < kola().length ? `Další kolo: ${KOLA[kola()[hra.ki + 1]].nazev}` : 'Vyhlásit vítěze'}</button>${klavesa}${tlPauza}</div>`;
+    <div class="ovladani"><button data-a="dal">${hra.ki + 1 < kola().length ? `Další kolo: ${KOLA[kola()[hra.ki + 1]].nazev}` : 'Vyhlásit vítěze'}</button>${klavesa}${tlBody}${tlPauza}</div>`;
 }
 
 function konec() {
@@ -352,5 +387,5 @@ function konec() {
   const vit = Object.keys(b).filter(p => b[p] === max), pijan = Object.keys(l).filter(p => l[p] === maxL);
   return `<section class="finale"><div>${max ? `<p class="nad">Vyhrává</p><h1 class="obri">${vit.map(p => esc(jmeno(p))).join(' a ')}</h1><p class="spravne">${max} bodů</p>` : '<h1 class="obri">Konec hry</h1><p class="pravidlo">Nikdo nemá ani bod.</p>'}
     ${maxL ? `<div class="pijou"><p>Nejvíc loků (${maxL}×)</p><h1>${pijan.map(p => esc(jmeno(p))).join(', ')}</h1></div>` : ''}</div>${tabulka()}</section>
-    <div class="ovladani"><button data-a="znovu">Další hra se stejnými lidmi</button><button class="druhe" data-a="novaHra">Nová hra s novým kódem</button><button class="druhe" data-a="smaz">Smazat data hry z databáze</button></div>`;
+    <div class="ovladani"><button data-a="znovu">Další hra se stejnými lidmi</button><button class="druhe" data-a="novaHra">Nová hra s novým kódem</button>${tlBody}<button class="druhe" data-a="smaz">Smazat data hry z databáze</button></div>`;
 }

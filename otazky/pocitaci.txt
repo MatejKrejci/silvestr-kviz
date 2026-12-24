@@ -1,86 +1,88 @@
 # POČÍTACÍ: Otázka? = číslo | jednotka | vysvětlení (ukáže se až s výsledkem)
+# Odhady jako na pohovoru. Výsledky jsou orientační, vyhrává nejbližší tip.
 
-Kolik tenisáků se vejde do prázdného nákladního Boeingu 747-8? = 3500000 | tenisáků | Nákladový prostor asi 858 m³, tenisák 6,7 cm a při volném sypání je zaplněných zhruba 64 % objemu.
-Kolik pingpongových míčků se vejde do kufru Octavie (600 litrů)? = 11500 | míčků | Míček má 40 mm, volně nasypané zaplní zhruba 64 % objemu.
+# Kolik se toho vejde
+Kolik tenisáků se vejde do prázdného nákladního Boeingu 747-8? = 3500000 | tenisáků | Nákladový prostor má asi 858 m³, tenisák 6,7 cm a volně nasypané koule zaplní zhruba 64 % místa.
+Kolik lidí by se vešlo nastojato do dvanáctipodlažního paneláku s půdorysem 60 × 12 metrů, kdyby byl úplně narvaný? = 29000 | lidí | 12 pater po 720 m², zhruba 15 % seberou zdi, 4 lidi na metr.
+Kolik lidí normálně bydlí v dvanáctipodlažním paneláku, který má 3 vchody a v každém 4 byty na patře? = 330 | lidí | 144 bytů krát zhruba 2,3 člověka na byt.
+Kolik fotbalových míčů se vejde do prázdného městského autobusu dlouhého 12 metrů? = 6900 | míčů | Vnitřek má asi 60 m³, míč 22 cm, zaplní se zhruba 64 % místa.
+Kolik golfových míčků se vejde do vany na 150 litrů? = 2400 | míčků | Míček má 4,3 cm, zaplní se zhruba 64 % objemu.
+Kolik pingpongových míčků se vejde do kufru Octavie (600 litrů)? = 11000 | míčků | Míček má 4 cm, zaplní se zhruba 64 % objemu.
+Kolik nafouknutých balonků (průměr 28 cm) zaplní pokoj 4 × 5 metrů se stropem ve 2,5 metru? = 2800 | balonků | Pokoj má 50 m³ a zaplní se zhruba 64 % místa.
+Kolik kostek cukru (hrana 1,6 cm) se dá naskládat do ledničky na 300 litrů? = 73000 | kostek | 300 litrů děleno zhruba 4 mililitry na kostku.
+Kolik lidí se vejde na celý Václavák, když stojí 4 na metru čtverečním? = 180000 | lidí | Náměstí je 750 metrů dlouhé a má zhruba 45 000 m².
+Kolik lidí by se postavilo na fotbalové hřiště (105 × 68 m), 4 na metr čtvereční? = 28600 | lidí | 7 140 m² krát 4.
+Kolik zrnek hrubého písku (půl milimetru) se vejde do půllitru? = 4900000 | zrnek | Zrnko má zhruba 0,065 mm³ a zaplní se asi 64 % objemu.
+Kolik zrnek rýže je v kilovém pytlíku? = 40000 | zrnek | Jedno zrnko váží zhruba 0,025 gramu.
+
+# Čím to naplnit a pokrýt
 Kolik panáků (0,04 l) se vejde do olympijského bazénu 50 × 25 × 2 metry? = 62500000 | panáků | 2,5 milionu litrů děleno 0,04.
+Kolik lahví sektu (0,75 l) bys musel vylít do dvanáctipodlažního paneláku 60 × 12 × 34 metrů, aby byl plný až po střechu? = 33000000 | lahví | Zhruba 24 500 m³, zdi zanedbáme.
+Kolik dní bys napouštěl olympijský bazén (2,5 milionu litrů) zahradní hadicí? = 87 | dní | Hadicí teče zhruba 20 litrů za minutu.
+Kolik pizz o průměru 32 cm má dohromady stejnou plochu jako fotbalové hřiště (105 × 68 m)? = 89000 | pizz | Hřiště má 7 140 m², pizza zhruba 0,08 m².
+Kolik papírů A4 pokryje fotbalové hřiště (105 × 68 m)? = 114000 | papírů | 7 140 m² děleno 0,0624 m².
+Kolik cihel (29 × 14 × 6,5 cm) je v jednoduché zdi 10 metrů dlouhé a 2,5 metru vysoké? = 1100 | cihel | S centimetrovou spárou jich je zhruba 44 na metr čtvereční.
+Kolik kilo barvy spotřebuješ na dva nátěry bytu, který má 250 m² stěn a stropů? = 62 | kg | Kilo barvy vystačí zhruba na 8 m².
+Kolik kapek vody je v půllitru? = 10000 | kapek | Kapka má zhruba 0,05 mililitru.
+
+# Na výšku, na délku a pěšky
 Kolik dvacetimetrových rolí toaleťáku potřebuješ z Prahy do Brna po dálnici (205 km)? = 10250 | rolí | 205 000 metrů děleno 20.
-Kolik bankovek tlustých 0,1 mm bys musel naskládat na sebe, aby byly vysoké jako Sněžka? = 16030000 | bankovek | 1 603 metrů děleno 0,1 mm.
+Kolik kroků uděláš, když půjdeš z Prahy do Brna (205 km)? = 270000 | kroků | Krok má zhruba 75 cm.
+Kolikrát se otočí kolo auta cestou z Prahy do Brna (205 km)? = 100000 | otáček | Běžné kolo má obvod zhruba 2 metry.
+Kolik aut stojí v koloně z Prahy až do Brna (205 km), když jsou plné oba pruhy? = 51000 | aut | Jedno auto i s mezerou zabere zhruba 8 metrů.
+Kolik kilometrů by měřila řada všech osobních aut v Česku, nárazník na nárazník? = 30000 | km | Na konci roku 2025 jich bylo 6,77 milionu, jedno má zhruba 4,5 metru.
+Kolik lidí by se muselo chytit za ruce, aby obepnuli rovník (40 075 km)? = 24000000 | lidí | Jeden rozpažený člověk vyjde zhruba na 1,7 metru.
+Kolik dní bys šel pěšky kolem rovníku (40 075 km), 8 hodin denně? = 1000 | dní | Rychlostí 5 km/h ujdeš 40 km denně.
+Kolik litrů benzinu spálí běžné auto kolem rovníku (40 075 km)? = 2400 | litrů | Se spotřebou 6 litrů na 100 km.
+Kolik dní bys jel autem na Měsíc (384 400 km) rychlostí 130 km/h bez zastávky? = 123 | dní | 384 400 děleno 130 je zhruba 2 957 hodin.
+Kolikrát bys musel přeložit papír tlustý 0,1 mm, aby dosáhl až na Měsíc? = 42 | přeložení | Tloušťka se pokaždé zdvojnásobí a po 42 přeloženích je to skoro 440 000 km.
+Kolik bankovek tlustých 0,1 mm bys naskládal na sebe, aby byly vysoké jako Sněžka (1 603 m)? = 16000000 | bankovek | 1 603 metrů děleno 0,1 mm.
+Kolik kilometrů by měřil sloupec bilionu korun v tisícikorunách? = 100 | km | Miliarda bankovek po 0,1 mm.
+Kolik půllitrových plechovek piva musíš postavit na sebe, aby byly vysoké jako Eiffelovka (330 m)? = 2000 | plechovek | Jedna má zhruba 16,8 cm.
+Kolik kostek Lega musíš dát na sebe, aby byly vysoké jako Žižkovský vysílač (216 m)? = 22500 | kostek | Kostka přidá 9,6 mm.
+Kolik schodů by vedlo od moře na vrchol Mount Everestu (8 849 m)? = 52000 | schodů | Schod má zhruba 17 cm.
+Kolik schodů vyjdeš v paneláku z přízemí do dvanáctého patra? = 200 | schodů | Patro má zhruba 2,8 metru, schod 17 cm.
+
+# Kolik to váží
 Kolik kilo váží milion korun v korunových mincích? = 3600 | kg | Koruna váží 3,6 gramu.
 Kolik kilo váží milion korun v padesátikorunách? = 194 | kg | 20 000 mincí po 9,7 gramu.
-Kolik sekund uplyne za 24 let života? = 757382400 | sekund | 24 × 365,25 × 86 400.
-Kolik dní uplynulo od 17. listopadu 1989 do Silvestra 2026? = 13558 | dní |
-Kolik dní existuje samostatná Česká republika k Silvestru 2026? = 12417 | dní | Od 1. ledna 1993.
-Kolik minut má rok 2026? = 525600 | minut | 365 × 24 × 60.
-Kolikrát za den tepne srdce při 70 tepech za minutu? = 100800 | tepů | 70 × 60 × 24.
-Kolik lidí by muselo rozpažit vedle sebe (každý 1,7 m), aby obepnuli rovník? = 23573529 | lidí | Rovník měří 40 075 km.
-Kolik půllitrů piva vypije celé Česko za rok? = 2640000000 | půllitrů | 121 litrů na hlavu (rok 2025) krát 10,9 milionu lidí.
-Kolik různých pětic karet se dá vytáhnout z balíčku 52 karet? = 2598960 | pětic |
-Kolik různých šestic se dá vsadit ve hře 6 ze 49? = 13983816 | šestic | Proto ten jackpot pořád nikdo nevyhrál.
-Kolik teček je dohromady na celé sadě domina od 0-0 po 6-6? = 168 | teček |
-Když si 28 lidí na Silvestra ťukne každý s každým, kolik je to ťuknutí? = 378 | ťuknutí | 28 × 27 ÷ 2.
+Kolik kilo váží vzduch v tělocvičně 40 × 20 × 8 metrů? = 7700 | kg | 6 400 m³ krát 1,2 kg. Zhruba jako pět osobáků.
+Kolik tun vody spadne na fotbalové hřiště (105 × 68 m), když naprší 10 mm? = 71 | tun | Milimetr deště je litr na metr čtvereční.
+Kolik kilo váží 30 cm čerstvého sněhu na rovné střeše 10 × 12 metrů? = 3600 | kg | Kubík čerstvého sněhu váží zhruba 100 kg.
+Kolik tun váží dohromady celé lidstvo? = 420000000 | tun | 8,3 miliardy lidí krát 50 kg, protože se počítají i děti.
+Kolik dospělých lidí váží dohromady stejně jako Eiffelovka (10 100 tun)? = 130000 | lidí | Počítáme 75 kg na člověka.
+Kolik slonů váží stejně jako plně naložený Airbus A380 (575 tun)? = 115 | slonů | Slon váží zhruba 5 tun.
+Kolik mravenců váží dohromady jako jeden člověk (75 kg)? = 25000000 | mravenců | Mravenec má zhruba 3 miligramy.
+Kolik metrů by měla hrana krychle ze všeho zlata, co lidstvo kdy vytěžilo? = 22,5 | metrů | Zhruba 220 000 tun a kubík zlata váží 19,3 tuny.
 
-Kolik hodin trval nejdelší polibek, který kdy uznala Guinnessova kniha? = 58,6 | hodin | 58 hodin a 35 minut, Thajsko 2013. Kategorii pak zrušili jako nebezpečnou.
-Kolik centimetrů má průměrný ztopořený penis podle velké studie z roku 2015? = 13,1 | cm | Souhrn měření na zhruba 15 500 mužích (Veale a kol.).
-Kolik minut trvá průměrný styk od zasunutí do vyvrcholení, měřeno stopkami? = 5,4 | minut | Medián 5,4 minuty, 500 párů z pěti zemí (Waldinger a kol., 2005).
-Kolik kilokalorií spálí průměrný chlap při jednom sexu? = 101 | kcal | Kanadská studie z roku 2013, průměrně 24 minut. Ženy 69 kcal.
-Kolik nervových vláken má klitoris podle studie z roku 2022? = 10281 | vláken | Do té doby se opisovalo číslo 8 000, které pocházelo z krav.
-V kterém roce vyšlo první číslo Playboye? = 1953 | rok | Na obálce byla Marilyn Monroe.
-V kterém roce schválili v USA Viagru? = 1998 | rok |
+# Lidi, tělo a čas
+Kolikrát ti tepne srdce, než ti bude 24? = 880000000 | tepů | Zhruba 70 tepů za minutu.
+Kolik litrů krve přečerpá srdce za jeden den? = 7200 | litrů | V klidu zhruba 5 litrů za minutu.
+Kolik litrů vzduchu prodýcháš za den? = 12000 | litrů | Zhruba 16 nádechů za minutu po půl litru.
+Kolikrát za den mrkneš? = 14000 | mrknutí | Zhruba 15× za minutu, 16 hodin denně.
+Kolik kilometrů vlasů ti za rok naroste na celé hlavě dohromady? = 15 | km | Zhruba 100 000 vlasů po 15 cm.
+Kolik vlasů mají na hlavě všichni Pražané dohromady? = 140000000000 | vlasů | 1,4 milionu lidí po zhruba 100 000 vlasech.
+Kolik celých dní života už strávil na záchodě čtyřiadvacetiletý člověk? = 120 | dní | Při 20 minutách denně.
+Kolik celých dní prokouká do mobilu člověk od 12 do 24 let, když na něm visí 4 hodiny denně? = 730 | dní | Vychází to na dva roky v kuse.
+Kolik tun jídla sní člověk za 75 let života? = 41 | tun | Zhruba 1,5 kg denně.
+Kolik let by ti trvalo podat si ruku s každým člověkem na světě, vteřina na jednoho a bez spánku? = 260 | let | 8,3 miliardy vteřin.
+Kolik let by ti trvalo napočítat do miliardy, jedno číslo za vteřinu a bez přestávky? = 32 | let | Miliarda vteřin je skoro 32 let.
+Kolik lidí na světě má zrovna dneska narozeniny? = 23000000 | lidí | 8,3 miliardy děleno 365.
+Kolik dětí se na světě narodí za jednu minutu? = 250 | dětí | Za rok jich je zhruba 132 milionů.
+Kolik lidí je v jednu chvíli ve vzduchu v letadlech po celém světě? = 1400000 | lidí | Zhruba 5 miliard cestujících ročně krát 2,5 hodiny na let.
+Kolik kilometrů čtverečních by zabralo celé lidstvo, kdyby stálo namačkané 4 na metru? = 2100 | km² | To jsou jen asi čtyři Prahy.
+Kolik mravenců připadá na jednoho člověka na Zemi? = 2400000 | mravenců | Studie z roku 2022 odhadla 20 biliard mravenců.
 
-Kolik litrů piva vypil průměrný Čech v roce 2025? = 121 | litrů | Historické minimum, v roce 2007 to bylo skoro 159.
-Kolik lidí žilo v Česku na konci roku 2025? = 10915839 | lidí | Podle Českého statistického úřadu.
-Kolik manželství se v Česku rozvedlo v roce 2025? = 21200 | rozvodů | Zhruba, podle Českého statistického úřadu.
-Kolik let je průměrné prvorodičce v Česku? = 29,2 | let | Rok 2025, ČSÚ.
-Kolik kilometrů čtverečních má Česko? = 78871 | km² |
-Kolik obcí je v Česku? = 6254 | obcí | Zhruba, občas se nějaká oddělí.
-Kolik schodů vede na vrchol Petřínské rozhledny? = 299 | schodů |
-Kolik metrů měří Žižkovský vysílač? = 216 | metrů |
-Kolik metrů měří Karlův most? = 516 | metrů |
-Kolik soch a sousoší stojí na Karlově mostě? = 30 | soch |
-Kolik metrů je dlouhý Nuselský most? = 485 | metrů |
-Kolik stanic má pražské metro, když přestupní počítáš dvakrát? = 61 | stanic |
-Kolik metrů je hluboká propast Macocha? = 138,7 | metrů |
-Kolik stupňů bylo v Dobřichovicích v srpnu 2012, když padl český teplotní rekord? = 40,4 | °C |
-Kolik stupňů pod nulou byl nejsilnější mráz naměřený v Česku? = 42,2 | °C pod nulou | Litvínovice, únor 1929.
-V kterém roce položil Karel IV. základní kámen Karlova mostu? = 1357 | rok | Podle legendy 9. 7. 1357 v 5:31, číslo 135797531.
-
-Kolik metrů měří Burdž Chalífa? = 828 | metrů |
-Kolik metrů měří Eiffelovka i s anténou? = 330 | metrů |
-Kolik nýtů drží Eiffelovku pohromadě? = 2500000 | nýtů |
-Kolik oken má Empire State Building? = 6514 | oken |
-Kolik metrů měřil na délku Titanic? = 269 | metrů |
-V jaké hloubce leží vrak Titaniku? = 3800 | metrů |
-Kolik metrů měří Mount Everest? = 8849 | metrů |
-Kolik metrů je hluboký Mariánský příkop? = 10935 | metrů | Měření se liší o desítky metrů.
-Kolik kilometrů je vzdušnou čarou z Prahy do New Yorku? = 6550 | km |
-Kolik kilometrů je vzdušnou čarou z Prahy do Sydney? = 16100 | km |
-Kolik kilometrů je vzdušnou čarou z Prahy do Tokia? = 9100 | km |
-Kolik kilometrů je to v průměru ze Země na Měsíc? = 384400 | km |
-Kolik sekund letí světlo ze Slunce na Zemi? = 499 | sekund | 8 minut a 19 sekund.
-Kolik kilometrů za hodinu letí zvuk ve vzduchu při 20 °C? = 1235 | km/h |
-Kolik stupňů má povrch Slunce? = 5500 | °C |
-Kolik stupňů pod nulou byl nejsilnější mráz naměřený na Zemi? = 89,2 | °C pod nulou | Stanice Vostok v Antarktidě, 1983.
-Kolik členských států má OSN? = 193 | států |
-Kolika živými jazyky se mluví na světě? = 7159 | jazyků | Podle katalogu Ethnologue z roku 2025.
-Kolik let trvala stoletá válka? = 116 | let | 1337 až 1453.
-Kolik písmen má česká abeceda? = 42 | písmen | I s „ch“.
-
-Kolik centimetrů měřil nejvyšší člověk historie? = 272 | cm | Robert Wadlow, USA.
-Kolik kilo vážil nejtěžší člověk historie? = 635 | kg | Jon Brower Minnoch, USA.
-Kolik let se dožil nejstarší člověk? = 122 | let | Francouzka Jeanne Calment.
-Kolik let se dožila nejstarší kočka? = 38 | let | Creme Puff z Texasu.
-Kolik nohou má tvor s největším počtem nohou? = 1306 | nohou | Mnohonožka Eumillipes persephone z Austrálie.
-Kolik gramů váží průměrný lidský mozek? = 1400 | gramů |
-Kolik tun může vážit Airbus A380 při startu? = 575 | tun |
-Kolik miligramů kofeinu má malý Red Bull (250 ml)? = 80 | mg |
-Kolik gramů cukru má malý Red Bull (250 ml)? = 27,5 | gramů |
-
-Kolik dolarů stál první iPhone v roce 2007 v nejlevnější verzi? = 499 | dolarů |
-Za kolik milionů dolarů se prodal nejdražší obraz světa, Salvator Mundi? = 450 | milionů dolarů | Aukce v roce 2017.
-Kolik milionů dolarů vydělal v kinech první Avatar? = 2923 | milionů dolarů |
-Kolik Oscarů dostal Titanic? = 11 | Oscarů |
-Kolik dílů má seriál Přátelé? = 236 | dílů |
-Kolik gólů dal Jaromír Jágr v základní části NHL? = 766 | gólů |
-Kolik olympijských medailí má Michael Phelps? = 28 | medailí | Z toho 23 zlatých.
-Jak rychle běžel Usain Bolt ve své nejvyšší rychlosti? = 44,7 | km/h |
-Kolik metrů má maraton? = 42195 | metrů |
+# Hospoda, party a byznys
+Kolik půllitrů piva vypije celé Česko za rok? = 2600000000 | půllitrů | 121 litrů na hlavu (rok 2025) krát 10,9 milionu lidí.
+Kolik půllitrů piva se v Česku vypije každou minutu? = 5000 | půllitrů | Za rok jich je zhruba 2,6 miliardy.
+Kolik bublinek se uvolní ze skleničky šampaňského (1 dl), než vyprchá? = 1000000 | bublinek | Spočítal to francouzský fyzik Gérard Liger-Belair v roce 2014.
+Na svatbě je 100 lidí a každý si jednou ťukne s každým. Kolik je to ťuknutí? = 4950 | ťuknutí | 100 × 99 ÷ 2.
+Kolik pater musíš vyjít po schodech, abys spálil jedno velké pivo (210 kcal)? = 88 | pater | Člověk se 75 kg spálí na jedno patro zhruba 2,4 kcal.
+Kolik velkých piv (210 kcal) spálíš, když uběhneš maraton? = 15 | piv | Zhruba 1 kcal na kilo a kilometr, takže asi 3 200 kcal při 75 kg.
+Kolik půllitrů piva denně musí hospoda prodat jen na nájem 60 000 Kč měsíčně, když na jednom vydělá 25 Kč? = 80 | půllitrů | 2 400 piv za měsíc.
+Kolik korun prokouříš za 10 let, když vykouříš krabičku za 160 Kč denně? = 580000 | Kč | 3 652 krabiček.
+Kolik ladičů pian uživí Praha, když má piano každá dvacátá domácnost a ladí se jednou ročně? = 33 | ladičů | Zhruba 33 000 pian a jeden ladič jich za rok zvládne asi 1 000.
+V paneláku bydlí 330 lidí. Kolik minut je bude do přízemí svážet jeden výtah pro 4, když jedna otočka trvá 90 vteřin? = 124,5 | minut | 83 jízd po minutě a půl.
+Kolik mobilů nabiješ z jedné plné baterie Tesly (75 kWh)? = 5000 | mobilů | Jedno nabití spotřebuje zhruba 15 Wh.
+Kolik lidí musí šlapat na rotopedu, aby utáhli rychlovarnou konvici (2 000 W)? = 20 | lidí | Běžný člověk vydrží šlapat zhruba na 100 W.

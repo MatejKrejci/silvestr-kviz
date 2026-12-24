@@ -72,7 +72,16 @@ kbd { font: inherit; font-size: .75em; opacity: .7; }
 .lobby { display: grid; grid-template-columns: minmax(240px, 27vw) 1fr; gap: 4vw; align-items: start; }
 .lobby .hlavni { display: flex; flex-direction: column; gap: 1.1em; }
 .lobby h1 { font-size: 3.6em; } .lobby h2 { font-size: 1.4em; }
-.menu { display: grid; gap: .6em; } .menu > div { display: flex; flex-wrap: wrap; gap: .6em; } .menu button { font-size: .95em; }
+.menu { display: grid; gap: .6em; } .menu .nadpis { display: flex; align-items: center; gap: 1em; } .menu .nadpis button { font-size: .95em; padding: .45em .9em; }
+.kola { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6em; }
+.volba { border-radius: 14px; box-shadow: inset 0 0 0 2px var(--papir); text-align: center; display: grid; overflow: hidden; }
+.volba button { background: none; color: inherit; border-radius: 0; } .volba > button { font-size: .95em; padding: .55em .2em .1em; white-space: nowrap; }
+.volba p { display: flex; justify-content: center; align-items: center; font-size: .8em; min-height: 2.8em; white-space: nowrap; } .volba p button { font-size: 2em; line-height: 1; padding: .1em .4em .2em; }
+.volba.ano { background: var(--papir); color: var(--ink); } .volba.ne { opacity: .55; }
+.opravy { margin: auto; border: 0; border-radius: 20px; padding: 1.4em; background: var(--papir); color: var(--ink); max-height: 94vh; } .opravy::backdrop { background: rgb(0 0 0 / .6); }
+.opravy form { display: grid; gap: .8em; } .opravy form > div:first-of-type { display: grid; grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); gap: .4em 1.6em; width: min(44em, 84vw); }
+.opravy label { display: flex; justify-content: space-between; align-items: center; gap: 1em; font-weight: 700; } .opravy input { width: 6em; padding: .35em .5em; text-align: right; box-shadow: inset 0 0 0 2px var(--ink); }
+.opravy button { background: var(--ink); color: var(--papir); } .opravy button.druhe { background: none; color: var(--ink); }
 .vstup { text-align: center; }
 .qr { background: #fff; border-radius: 20px; padding: .6em; } .qr svg { display: block; width: 100%; height: auto; }
 .adresa { font-weight: 700; margin: .8em 0; overflow-wrap: anywhere; }

@@ -142,7 +142,7 @@ function kresli() {
   const f = stav?.faze || 'lobby', K = KOLA[stav?.kolo];
   document.body.dataset.kolo = f === 'lobby' || f === 'konec' ? '' : stav?.kolo || '';
   // překreslovat jen při změně, jinak by se mazal rozepsaný text
-  const klic = [f, stav?.kolo, stav?.q?.id, !!moje, f === 'vysledek' ? JSON.stringify(stav?.vys?.[pid] || 0) : '',
+  const klic = [f, stav?.kolo, stav?.q?.id, !!moje, f === 'vysledek' ? JSON.stringify(stav?.vys?.[pid] || 0) : '', ['vysledek', 'zebricek', 'konec'].includes(f) ? JSON.stringify(stav?.body || 0) : '',
     ['lobby', 'kolo', 'zebricek'].includes(f) ? `${!!mojeOsobni}${upravujeOsobni}${!!stav?.osobniZavreno}` : ''].join('|');
   if (klic === obrazovka) return;
   obrazovka = klic;

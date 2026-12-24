@@ -14,7 +14,7 @@ export const KOLA = {
   },
   pocitaci: {
     nazev: 'Počítací', soubor: 'pocitaci.txt', cas: 90, vstup: 'cislo',
-    pravidla: ['Odhadni číslo. Bez googlu a bez kalkulačky.', 'Nejbližší tip bere 100, druhý 60, třetí 30. Přesný zásah +50.'],
+    pravidla: ['Odhady jako na pohovoru. Bez googlu a bez kalkulačky.', 'Nejbližší tip bere 100, druhý 60, třetí 30. Přesný zásah +50.'],
     pijes: 'Jsi ze všech nejdál? Piješ.',
   },
   kviz: {
