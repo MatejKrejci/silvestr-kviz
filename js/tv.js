@@ -2,6 +2,7 @@
 import { otevriDb, esc, jeDemo } from './db.js';
 import { KOLA, PORADI, vyhodnot, oboduj, nactiOtazky, vylosuj } from './pravidla.js';
 import { fmt } from './text.js';
+import { hudba, jeZapnuta, prepniHudbu } from './hudba.js';
 import qrcode from '../lib/qrcode.mjs';
 
 const app = document.getElementById('app');
@@ -223,6 +224,7 @@ const akce = {
   vyhod(p) { if (confirm(`Vyhodit hráče ${jmeno(p)}?`)) { db.remove(`hraci/${p}`); db.remove(`osobni/${p}`); } },
   async novaHra() { if (hra.faze !== 'lobby' && hra.faze !== 'konec' && !confirm('Ukončit rozehranou hru a založit novou?')) return; localStorage.removeItem('kviz-tv'); location.reload(); },
   async smaz() { if (!confirm('Smazat z databáze jména, osobní otázky a odpovědi z téhle hry?')) return; await db.remove(''); localStorage.removeItem('kviz-tv'); app.innerHTML = '<div class="stred"><h1>Smazáno</h1><button onclick="location.reload()">Nová hra</button></div>'; },
+  hudba() { prepniHudbu(); kresli(); },
   cela() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); },
 };
 
@@ -241,6 +243,7 @@ addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.repeat || e.metaKey || e.ctrlKey) return;
   if (!pripraveno || document.querySelector('dialog[open]')) return;
   if (e.key.toLowerCase() === 'p') return akce.pauza();
+  if (e.key.toLowerCase() === 'm') return akce.hudba();
   if ([' ', 'Enter', 'ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); if (hra.pauza || !['lobby', 'otazka'].includes(hra.faze)) dal(); }   // běžící otázku jde ukončit jen tlačítkem
 });
 for (const u of ['pointerdown', 'keydown']) addEventListener(u, () => { zvuk ??= new (window.AudioContext || window.webkitAudioContext)(); }, { once: true });
@@ -274,6 +277,7 @@ function kresli() {
   if (!pripraveno) return;
   document.body.dataset.kolo = ['lobby', 'konec'].includes(hra.faze) ? '' : typ();
   document.body.dataset.faze = hra.faze;
+  hudba(hra.faze === 'otazka' && !hra.pauza);
   app.innerHTML = hra.pauza ? pauza() : ({ lobby, kolo, otazka, kontrola, vysledek, zebricek, konec })[hra.faze]();
   tik(); vejdiSe();
 }
@@ -309,13 +313,14 @@ function lobby() {
     <details ${hra.otevreno ? 'open' : ''}><summary>Čas na odpověď a zásoba</summary><table class="nast"><tr><th>Kolo</th><th>Sekund</th><th>V zásobě</th></tr>
       ${PORADI.map(t => `<tr><td>${KOLA[t].nazev}</td><td><input type="number" min="5" max="600" data-n="${t}:cas" value="${N[t].cas}"></td><td>${zasoba[t] ? `${zasoba[t].length} (${zasoba[t].filter(x => !hrane.has(x.id)).length} nehraných)${zasoba[t].some(x => x.mala) ? `, pro malou partu ${zasoba[t].filter(x => x.mala).length}` : ''}` : 'od hráčů'}</td></tr>`).join('')}</table></details>
     ${chyby.length ? `<div class="varovani"><b>Chyby v souborech s otázkami (tyhle řádky se přeskočí):</b><br>${chyby.map(esc).join('<br>')}</div>` : ''}
-    <div class="ovladani"><button data-a="dal" ${l.length && !cekaNaOtazky() ? '' : 'disabled'}>Začít hru</button><button class="druhe" data-a="cela">Celá obrazovka</button><button class="druhe" data-a="novaHra">Nový kód</button></div>
+    <div class="ovladani"><button data-a="dal" ${l.length && !cekaNaOtazky() ? '' : 'disabled'}>Začít hru</button><button class="druhe" data-a="cela">Celá obrazovka</button>${tlHudba()}<button class="druhe" data-a="novaHra">Nový kód</button></div>
   </div></section>`;
 }
 app.addEventListener('toggle', e => { if (e.target.tagName === 'DETAILS') hra.otevreno = e.target.open; }, true);
 
 const tlBody = '<button class="druhe" data-a="body">Upravit body</button>';
 const tlPauza = '<button class="druhe" data-a="pauza">Pauza</button>';
+const tlHudba = () => `<button class="druhe" data-a="hudba">${jeZapnuta() ? 'Vypnout' : 'Zapnout'} hudbu</button>`;
 function pauza() {
   return `<section class="stred"><p class="nad">${KOLA[typ()].nazev}</p><h1 class="obri">Pauza</h1>
     <p class="pravidlo">${hra.faze === 'otazka' ? `Otázka počká. Zbývá na ni ${Math.ceil(hra.pauza.zbyva / 1000)} s.` : 'Dolejte si, hned pokračujeme.'}</p>
@@ -337,7 +342,7 @@ function otazka() {
   return `${hlavicka()}<section class="otazka"><div><p class="nad">${x.autor ? `Ptá se ${esc(jmeno(x.autor))}` : x.jednotka ? `Odpověz číslem (${esc(x.jednotka)})` : '&nbsp;'}</p><h1>${esc(x.text)}</h1></div>
     <div class="sklenice" role="timer"><i id="pivo"></i><b id="sekundy"></b></div></section>
     <ul class="odpovedeli">${lidi.map(p => `<li class="${maHotovo(p) ? 'ma' : ''}">${esc(jmeno(p))}</li>`).join('')}</ul>
-    <div class="ovladani"><button class="druhe" data-a="pridej">+15 sekund</button><button class="druhe" data-a="vymen">${x.autor ? 'Přeskočit otázku' : 'Jiná otázka'}</button><button class="druhe" data-a="dal">Ukončit hned</button>${tlPauza}</div>`;
+    <div class="ovladani"><button class="druhe" data-a="pridej">+15 sekund</button><button class="druhe" data-a="vymen">${x.autor ? 'Přeskočit otázku' : 'Jiná otázka'}</button><button class="druhe" data-a="dal">Ukončit hned</button>${tlPauza}${tlHudba()}</div>`;
 }
 
 const spravne = () => {

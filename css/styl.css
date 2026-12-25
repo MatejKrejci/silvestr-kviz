@@ -101,6 +101,11 @@ summary { cursor: pointer; font-weight: 700; }
 .sklenice i { position: absolute; inset: auto 0 0; background: linear-gradient(var(--papir) 0 1.4vw, var(--pivo) 1.4vw); transition: height .1s linear; }
 .sklenice b { position: relative; font-size: 6.5vw; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--papir); text-shadow: 0 0 .5vw rgb(0 0 0 / .65), 0 .2vw .3vw rgb(0 0 0 / .6); }
 .odpovedeli { font-size: 1.2em; }
+/* YouTube chce přehrávač vidět a aspoň 200 × 200 px; mimo otázku je schovaný a pauznutý */
+#hudba { position: fixed; right: 3vw; bottom: 2.2vw; width: max(200px, 16vw); height: max(200px, 11vw); border-radius: 12px; overflow: hidden; visibility: hidden; background: #000; }
+#hudba iframe { display: block; border: 0; }
+.hraje #hudba { visibility: visible; }
+.hraje .odpovedeli, .hraje .ovladani { margin-right: calc(max(200px, 16vw) + 2vw); }
 .odpovedeli li { border-radius: 12px; padding: .35em .8em; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); opacity: .75; }
 .odpovedeli .ma { background: var(--papir); color: var(--ink); opacity: 1; font-weight: 700; }
 
