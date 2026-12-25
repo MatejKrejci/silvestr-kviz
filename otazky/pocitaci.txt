@@ -86,3 +86,20 @@ Kolik ladičů pian uživí Praha, když má piano každá dvacátá domácnost 
 V paneláku bydlí 330 lidí. Kolik minut je bude do přízemí svážet jeden výtah pro 4, když jedna otočka trvá 90 vteřin? = 124,5 | minut | 83 jízd po minutě a půl.
 Kolik mobilů nabiješ z jedné plné baterie Tesly (75 kWh)? = 5000 | mobilů | Jedno nabití spotřebuje zhruba 15 Wh.
 Kolik lidí musí šlapat na rotopedu, aby utáhli rychlovarnou konvici (2 000 W)? = 20 | lidí | Běžný člověk vydrží šlapat zhruba na 100 W.
+
+# Pro zasmání
+Kolik jezevčíků (60 cm od čumáku k ocasu) se postaví za sebe na Karlův most (516 m)? = 860 | jezevčíků | 516 metrů děleno 0,6.
+Kolik řízků (20 × 10 cm) potřebuješ, abys jimi povlékl manželskou postel 2 × 2 metry? = 200 | řízků | Postel má 4 m², jeden řízek 0,02 m².
+Každý pátek jdeš „jen na jedno“ a pokaždé je z toho šest. Kolik piv to dělá za rok? = 312 | piv | 52 pátků krát 6.
+Každé Vánoce přibereš 2 kila a v lednu shodíš jen půl. Kolik kilo máš navíc po deseti letech? = 15 | kg | Kilo a půl ročně krát 10.
+Kolik koček (4 kg) váží dohromady stejně jako jeden slon (5 tun)? = 1250 | koček | 5 000 kg děleno 4. Slon by aspoň poslouchal.
+Kolik let bys jedl milion knedlíků, když jich spořádáš deset denně? = 274 | let | 100 000 dní. Začít jsi měl zhruba za Marie Terezie.
+Kolik korun stojí napustit vanu (150 litrů) točeným pivem, když půllitr stojí 60 Kč? = 18000 | Kč | 300 půllitrů po 60 Kč, bez spropitného.
+Od 18 do 60 let řekneš každou druhou neděli „už nikdy nebudu pít“. Kolikrát to za život bude? = 1092 | krát | 42 let krát 26 nedělí.
+Kamarád píše „za 5 minut jsem tam“ a dorazí za 35. Kolik hodin nad slíbený čas na něj za rok pročekáš, když se vidíte jednou týdně? = 26 | hodin | 52 týdnů krát půl hodiny.
+Každý Čech sní na Silvestra 4 chlebíčky (jeden má 12 cm). Kolik kilometrů měří, když je všechny položíš za sebe? = 5232 | km | 10,9 milionu lidí krát 48 cm. To je víc než osmina obvodu Země.
+Kolik zahradních trpaslíků (30 cm) musí stát na sobě, aby byli vysocí jako Petřínská rozhledna (58,5 m)? = 195 | trpaslíků | 58,5 metru děleno 0,3.
+Na farmě je 12 krav, 30 slepic, 5 pavouků a farmář s jednou dřevěnou nohou. Kolik je tam dohromady živých nohou? = 149 | nohou | 48 + 60 + 40 + 1.
+Kolik hodin by hrálo Last Christmas (4 minuty 27 vteřin), kdyby sis ho pustil tisíckrát za sebou? = 74,2 | hodin | 267 000 vteřin, tedy zhruba tři dny jako v obchoďáku.
+Kolik dní by lezl šnek z vrchu Václaváku až dolů (750 m), když ujde 5 metrů za hodinu a nespí? = 6,25 | dní | 150 hodin. Pořád rychlejší než nákup na Vánoce.
+U stolu sedí 10 dospělých s kompletním chrupem, hokejista bez čtyř zubů a novorozeně. Kolik je tam zubů? = 348 | zubů | 320 + 28 + 0.
