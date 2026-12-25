@@ -101,10 +101,6 @@ summary { cursor: pointer; font-weight: 700; }
 .sklenice i { position: absolute; inset: auto 0 0; background: linear-gradient(var(--papir) 0 1.4vw, var(--pivo) 1.4vw); transition: height .1s linear; }
 .sklenice b { position: relative; font-size: 6.5vw; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--papir); text-shadow: 0 0 .5vw rgb(0 0 0 / .65), 0 .2vw .3vw rgb(0 0 0 / .6); }
 .odpovedeli { font-size: 1.2em; }
-/* přehrávač hudby není vidět; ukáže se, jen když prohlížeč chce klik přímo do něj */
-#hudba { position: fixed; right: 3vw; bottom: 2.2vw; width: 200px; height: 200px; opacity: 0; pointer-events: none; z-index: -1; }
-#hudba iframe { display: block; border: 0; }
-#hudba.ukaz { opacity: 1; pointer-events: auto; z-index: 7; }
 .odpovedeli li { border-radius: 12px; padding: .35em .8em; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); opacity: .75; }
 .odpovedeli .ma { background: var(--papir); color: var(--ink); opacity: 1; font-weight: 700; }
 

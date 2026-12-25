@@ -3,6 +3,7 @@ import { otevriDb, esc, jeDemo } from './db.js';
 import { KOLA, PORADI, vyhodnot, oboduj, nactiOtazky, vylosuj } from './pravidla.js';
 import { fmt } from './text.js';
 import { hudba, jeZapnuta, prepniHudbu } from './hudba.js';
+import { OTAZKOVE } from './kapela.js';
 import { zvuk } from './zvuky.js';
 import qrcode from '../lib/qrcode.mjs';
 
@@ -255,7 +256,18 @@ addEventListener('keydown', e => {
 });
 
 // ---------- čas a zvuk ----------
-const UROVEN = { lobby: 0.7, kolo: 0.7, otazka: 1, kontrola: 0.3, vysledek: 0.35, zebricek: 0.7, konec: 0.5 };      // jak nahlas je kde hudba
+// co hraje na které obrazovce, jak nahlas a kolik vteřin nechat napřed zaznít zvuk přechodu
+const HRAJE = { lobby: ['lobby', 0.8, 0], kolo: ['lobby', 0.8, 0], kontrola: ['pohoda', 0.5, 1.2], vysledek: ['pohoda', 0.5, 0], zebricek: ['lobby', 0.8, 0.8], konec: ['polka', 0.9, 3.4] };
+function pustHudbu(s, ms) {
+  if (hra.pauza) return hudba(null, 0);
+  if (hra.faze !== 'otazka') {
+    const [co, uroven, za] = HRAJE[hra.faze];
+    return hudba(co, uroven, { za, napeti: hra.faze === 'lobby' ? Object.keys(hraci).length / 8 : 1 });      // v lobby přibývají nástroje s hráči
+  }
+  const lidi = maHrat(), hotovo = lidi.filter(maHotovo).length / (lidi.length || 1);
+  // otázky střídají tři skladby. Na nule hudba utne a zazní gong
+  hudba(s ? OTAZKOVE[(hra.ki + hra.qi) % OTAZKOVE.length] : null, s ? s <= 3 ? 0.75 : 1 : 0, { za: 0.35, zbyva: s, napeti: Math.max(1 - ms / (hra.cas * 1000), hotovo * 0.8, s <= 5 ? 1 : 0) });
+}
 /** Zvuk při přechodu na další obrazovku. */
 function prechod() {
   const ted = hra.faze === 'otazka' ? qid() : hra.faze, drive = znelo;
@@ -270,7 +282,7 @@ function prechod() {
 function tik() {
   const bezi = hra.faze === 'otazka' && !hra.pauza;
   const ms = hra.konec - db.now(), s = bezi ? Math.max(0, Math.ceil(Math.min(ms, zavreV ? zavreV - db.now() : Infinity) / 1000)) : null;      // odpočítává se i zavírání, když mají všichni odesláno
-  hudba(hra.pauza ? 0 : UROVEN[hra.faze] * (bezi && s <= 3 ? 0.5 : 1));
+  pustHudbu(s, ms);
   if (!bezi) return;
   const p = document.getElementById('pivo'), n = document.getElementById('sekundy');
   if (p) p.style.height = `${Math.max(0, Math.min(1, ms / (hra.cas * 1000))) * 100}%`;

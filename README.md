@@ -46,7 +46,7 @@ Na GitHubu jde soubor upravit i přímo v prohlížeči: otevři ho, klikni na t
 - **Další hra se stejnými lidmi** na konci vrátí všechny do lobby, nikdo nemusí znovu skenovat kód. Body jedou od nuly.
 - **Mezerník** posouvá hru dál. Běžící otázku ukončíš jen tlačítkem, ať ji nikdo neutne omylem.
 - **Pauza** (tlačítko nebo klávesa P) jde dát kdykoliv. Čas zamrzne a otázka se schová na TV i mobilech. Mezerník pokračuje.
-- **Hudba** hraje z YouTube v kuse od úvodní obrazovky, při vyhodnocení se ztiší a v pauze zastaví. Rozjede se po prvním kliknutí. Vypneš ji tlačítkem nebo klávesou M. Jinou písničku a hlasitost nastavíš v `js/hudba.js` nahoře. Kdyby YouTube nejel, hraje se bez ní.
+- **Hudba** je vlastní a hraje ji naživo prohlížeč, nic se nestahuje. V lobby přibývají nástroje s hráči, u otázek se střídají tři skladby, které houstnou, jak ubíhá čas a chodí odpovědi, a posledních deset vteřin zrychlují. Při vyhodnocení hraje potichu, v pauze mlčí, vítěz dostane polku. Rozjede se po prvním kliknutí. Vypneš ji tlačítkem nebo klávesou M. Hlasitost nastavíš v `js/hudba.js` nahoře, noty jsou v `js/kapela.js`.
 - **Zvuky** (odpočet posledních tří vteřin, odeslaná odpověď, výsledek, pořadí, vítěz) jsou v `js/zvuky.js` a jedou i bez hudby.
 - **Ukončit hru** předčasně jde z pauzy. Vyhlásí se vítěz podle dosavadních bodů, rozehraná otázka se nezapočítá.
 - **Kontrola odpovědí:** klikni na dvě skupiny a sloučí se, v označené skupině klikni na jméno a oddělí se, tlačítkem uznáš nebo neuznáš.

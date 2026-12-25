@@ -1,71 +1,44 @@
-// Hudba na pozadí přes přehrávač YouTube. Hraje v kuse celou hru a jen se plynule zeslabuje a zesiluje. Nic se nestahuje. Když YouTube nejede, hraje se bez ní.
-const VIDEO = 'XwHrhTn4n5M';      // Kahoot!: The 20 Second Answer Medley. Jiná písnička: sem patří to, co je v odkazu za „watch?v=“
-const HLASITOST = 60;             // 0 až 100
-const KONEC = 43;                 // ve které vteřině se plynule vrátit na začátek (tady má skladba předěl); Infinity = hrát až do konce
-const KROK = 50, SKOK = 3;        // ms mezi kroky, o kolik se v jednom kroku změní hlasitost (celý přechod trvá asi vteřinu)
+// Hudba na televizi: rozhoduje, co, jak nahlas a jak napínavě kapela hraje. Samotné skladby jsou v kapela.js.
+import { postavKapelu } from './kapela.js';
 
-const okno = document.getElementById('hudba');
-let prehravac = null, uroven = 0, ted = 0, bezi = false, zacalo = false, zapnuta = true, chyby = 0, preskok = 0, zaloha = null;
+const HLASITOST = 0.5;                      // 0 až 1, celková hlasitost hudby. Zvuky hry to neovlivní
+const PREDSTIH = 0.15, SPI = 1.6;           // o kolik vteřin dopředu se plánují noty; když je okno schované, prohlížeč budí stránku jen jednou za vteřinu
+const FINIS = 10, ZRYCHLENI = 0.14;         // posledních deset vteřin otázky hudba postupně zrychluje, nakonec o 14 %
+
+let ctx = null, kapela = null, hlasitost = null, chci = null, spustit = 0, zapnuta = true;
 try { zapnuta = localStorage.getItem('kviz-hudba') !== 'vyp'; } catch { /* anonymní okno */ }
 
-function nacti() {
-  if (nacti.uz) return; nacti.uz = true;
-  window.onYouTubeIframeAPIReady = () => {
-    const p = new YT.Player(okno.firstElementChild, {
-      width: '100%', height: '100%', videoId: VIDEO, host: 'https://www.youtube-nocookie.com',
-      playerVars: { playsinline: 1, rel: 0, disablekb: 1 },
-      events: {
-        onReady() { prehravac = p; p.getIframe().tabIndex = -1; setInterval(krok, KROK); },
-        onStateChange(e) {
-          if (e.data === YT.PlayerState.PLAYING) { zacalo = true; chyby = 0; okno.classList.remove('ukaz'); if (!bezi) p.pauseVideo(); }
-          if (e.data === YT.PlayerState.ENDED && bezi) naZacatek();
-        },
-        /** Výpadek uprostřed: načte písničku znovu. Když nejde třikrát po sobě ani začít, hraje se bez ní. */
-        onError(e) {
-          console.warn('Hudba nejde přehrát, YouTube hlásí chybu', e.data);
-          if (++chyby >= 3) { prehravac = null; okno.classList.remove('ukaz'); return; }
-          setTimeout(() => { nastav(0); if (bezi) p.loadVideoById(VIDEO); else p.cueVideoById(VIDEO); }, 500);
-        },
-      },
-    });
-  };
-  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true;
-  document.head.append(s);
-}
-
-function nastav(h) { ted = h; prehravac?.setVolume(Math.round(h)); }
-function naZacatek() { preskok = Date.now() + 1500; nastav(0); prehravac.seekTo(0, true); prehravac.playVideo(); }
+// prohlížeč pustí zvuk až po prvním kliknutí nebo klávese
+for (const u of ['pointerdown', 'keydown']) addEventListener(u, () => {
+  if (ctx) return ctx.state === 'suspended' && ctx.resume();
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  hlasitost = ctx.createGain(); hlasitost.gain.value = 0;
+  const omezovac = ctx.createDynamicsCompressor(); omezovac.threshold.value = -10; omezovac.ratio.value = 6; omezovac.attack.value = 0.004; omezovac.release.value = 0.16;
+  hlasitost.connect(omezovac).connect(ctx.destination);
+  kapela = postavKapelu(ctx, hlasitost);
+  setInterval(krok, 40);
+}, true);
 
 function krok() {
-  if (!prehravac) return;
-  let cil = zapnuta ? uroven * HLASITOST : 0;
-  if (cil > 0 && !bezi) { bezi = true; nastav(0); prehravac.playVideo(); }
-  if (!bezi) return;
-  if (cil === 0 && ted === 0) { bezi = false; return prehravac.pauseVideo(); }
-  if (Date.now() > preskok) {
-    const t = prehravac.getCurrentTime();
-    if (t >= KONEC) return naZacatek();
-    if (t > KONEC - 1) cil = 0;
+  const ted = ctx.currentTime, co = zapnuta && chci?.uroven > 0 ? chci.skladba : null;
+  if (co !== kapela.skladba) {
+    if (kapela.skladba) { kapela.ticho(chci?.uroven > 0 ? 0.08 : 0.4); spustit = 0; }
+    if (!co) return;
+    spustit ||= ted + chci.za;
+    if (ted < spustit) return;
+    spustit = 0; hlasitost.gain.cancelScheduledValues(ted); hlasitost.gain.setValueAtTime(chci.uroven * HLASITOST, ted);
+    kapela.hraj(co, ted + 0.05);
   }
-  if (cil !== ted) nastav(ted + Math.max(-SKOK, Math.min(SKOK, cil - ted)));
+  if (!co) return;
+  hlasitost.gain.setTargetAtTime(chci.uroven * HLASITOST, ted, 0.12);
+  const finis = Math.max(0, 1 - chci.zbyva / FINIS);
+  kapela.planuj(ted + (document.hidden ? SPI : PREDSTIH), chci.napeti, 1 + ZRYCHLENI * finis);
 }
 
-/** 0 = ztlumit a zastavit, 1 = naplno. */
-export function hudba(u) { uroven = u; }
+/** Co má hrát: skladba z kapela.js, uroven 0 až 1 (0 = ticho), napeti 0 až 1 přidává nástroje, zbyva = vteřiny do konce otázky, za = kolik vteřin počkat, než spustí. */
+export function hudba(skladba, uroven, { napeti = 0, zbyva = Infinity, za = 0 } = {}) { chci = { skladba, uroven, napeti, zbyva, za }; }
 export const jeZapnuta = () => zapnuta;
 export function prepniHudbu() {
   zapnuta = !zapnuta;
   try { localStorage.setItem('kviz-hudba', zapnuta ? 'zap' : 'vyp'); } catch { /* nevadí */ }
-  if (zapnuta) nacti();
 }
-
-// Prohlížeč pustí zvuk až po prvním kliknutí nebo klávese. Safari někdy chce klik přímo do videa, jen tehdy se přehrávač ukáže.
-for (const u of ['pointerdown', 'keydown']) addEventListener(u, () => {
-  if (zacalo) return;
-  if (bezi) prehravac?.playVideo();
-  zaloha ??= setTimeout(() => { zaloha = null; if (prehravac && bezi && !zacalo) okno.classList.add('ukaz'); }, 6000);
-});
-// kliknutí do videa by přehrávači nechalo klávesnici a mezerník by neposouval hru
-addEventListener('blur', () => setTimeout(() => { if (document.activeElement?.tagName === 'IFRAME') { document.activeElement.blur(); focus(); } }, 300));
-
-if (zapnuta) nacti();
