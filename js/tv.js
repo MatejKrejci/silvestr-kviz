@@ -265,7 +265,7 @@ function pustHudbu(s, ms) {
     return hudba(co, uroven, { za, napeti: hra.faze === 'lobby' ? Object.keys(hraci).length / 8 : 1 });      // v lobby přibývají nástroje s hráči
   }
   const lidi = maHrat(), hotovo = lidi.filter(maHotovo).length / (lidi.length || 1);
-  // otázky střídají tři skladby. Na nule hudba utne a zazní gong
+  // u otázek hraje Tikot. Na nule hudba utne a zazní gong
   hudba(s ? OTAZKOVE[(hra.ki + hra.qi) % OTAZKOVE.length] : null, s ? s <= 3 ? 0.75 : 1 : 0, { za: 0.35, zbyva: s, napeti: Math.max(1 - ms / (hra.cas * 1000), hotovo * 0.8, s <= 5 ? 1 : 0) });
 }
 /** Zvuk při přechodu na další obrazovku. */

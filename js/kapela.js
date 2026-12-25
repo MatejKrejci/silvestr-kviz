@@ -127,7 +127,7 @@ export const SKLADBY = {
     ],
   },
 };
-export const OTAZKOVE = ['tikot', 'zavod', 'samba'];
+export const OTAZKOVE = ['tikot'];      // co hraje při otázkách. Když jich sem dáš víc ('zavod', 'samba'), budou se střídat
 
 // ---------- z not na kroky ----------
 const kroky = takt => { const k = takt.trim().split(/\s+/); return k.length === 1 ? Array(16).fill('.') : k; };
