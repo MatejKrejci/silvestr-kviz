@@ -178,3 +178,22 @@ Jakou má Česko telefonní předvolbu? = 420 / 00420
 V kterém roce vznikl Facebook? = 2004
 Kdo založil Microsoft společně s Paulem Allenem? = Bill Gates / Gates
 Jak se dneska jmenuje Twitter? = X
+
+# Byznys a ekonomika
+Kdo založil Amazon? = Jeff Bezos / Bezos | Začínal v garáži s prodejem knížek.
+Kdo převzal vedení Applu po Stevu Jobsovi? = Tim Cook / Cook
+Kterému investorovi se přezdívá Věštec z Omahy? = Warren Buffett / Buffett / Buffet
+Kdo založil Alzu? = Aleš Zavoral / Zavoral
+Ve kterém městě založil Tomáš Baťa svou firmu? = Zlín
+Kterému koncernu patří Škoda Auto? = Volkswagen / VW / Volkswagen Group / Koncern Volkswagen
+Které firmě patří Instagram? = Meta / Facebook / Meta Platforms | Koupila ho v roce 2012 za miliardu dolarů, ještě jako Facebook.
+Ze které země pochází LEGO? = Dánsko | Název je z dánského „leg godt“, hraj si dobře.
+Ze které země pochází Samsung? = Jižní Korea / Korea
+Ve kterém městě sídlí Evropská centrální banka? = Frankfurt / Frankfurt nad Mohanem
+Která instituce určuje v Česku základní úrokovou sazbu? = Česká národní banka / ČNB / Národní banka / Centrální banka
+Jaká je v Česku základní sazba DPH v procentech? = 21 / 21 % / 21 procent
+V kterém roce se začalo platit eurovými bankovkami a mincemi? = 2002 | Bezhotovostně euro existovalo už od roku 1999.
+Který stát přijal euro v lednu 2026? = Bulharsko
+Která americká investiční banka zkrachovala v září 2008? = Lehman Brothers / Lehman
+Které zvíře je symbolem rostoucích trhů? = Býk | Klesající trhy má na starosti medvěd.
+Pod jakým jménem vystupoval tvůrce bitcoinu? = Satoshi Nakamoto / Satoshi / Nakamoto | Kdo to doopravdy je, se neví.
