@@ -3,6 +3,7 @@ import { otevriDb, esc, jeDemo } from './db.js';
 import { KOLA, PORADI, vyhodnot, oboduj, nactiOtazky, vylosuj } from './pravidla.js';
 import { fmt } from './text.js';
 import { hudba, jeZapnuta, prepniHudbu } from './hudba.js';
+import { zvuk } from './zvuky.js';
 import qrcode from '../lib/qrcode.mjs';
 
 const app = document.getElementById('app');
@@ -13,7 +14,7 @@ const VYCHOZI = { ...Object.fromEntries(PORADI.map(t => [t, { n: 5, cas: KOLA[t]
 
 let hra = nacti('kviz-tv', null), db;
 let hraci = {}, osobni = {}, odpovedi = {}, zasoba = {}, chyby = [];
-let odhlas = null, vybrana = null, zavre = null, posledniSekunda = null, zvuk = null, pripraveno = false;
+let odhlas = null, vybrana = null, zavre = null, zavreV = null, posledniSekunda = null, znelo = null, odbito = false, pripraveno = false;
 const hrane = new Set(nacti('kviz-hrane', []));
 
 start().catch(e => {
@@ -33,7 +34,11 @@ async function start() {
   await db.set('vytvoreno', db.now());
   // hráče a jejich otázky mít dřív, než jde cokoliv zmáčknout: jinak by se po obnovení stránky osobní kolo přeskočilo jako prázdné
   [hraci, osobni] = (await Promise.all([db.get('hraci'), db.get('osobni')])).map(v => v || {});
-  db.on('hraci', v => { hraci = v || {}; kresli(); });
+  db.on('hraci', v => {
+    const bylo = Object.keys(hraci).length;
+    hraci = v || {}; kresli();
+    if (pripraveno && hra.faze === 'lobby' && Object.keys(hraci).length > bylo) zvuk('pripojen');
+  });
   db.on('osobni', v => { osobni = v || {}; if (hra.faze === 'lobby') kresli(); });
   db.spojeni(ok => { clearTimeout(start.t); const o = document.getElementById('offline'); if (ok) o.hidden = true; else start.t = setTimeout(() => { o.hidden = false; }, 3000); });
   if (hra.faze === 'otazka') poslouchej();
@@ -77,10 +82,12 @@ function zmena() {
 }
 
 function poslouchej() {
-  odhlas?.(); odpovedi = {};
+  odhlas?.(); odpovedi = {}; clearTimeout(zavre); zavreV = null;
   odhlas = db.on(`odpovedi/${qid()}`, v => {
+    const kolik = () => Object.keys(odpovedi).filter(maHotovo).length, bylo = kolik();
     odpovedi = v || {};
     if (hra.faze !== 'otazka') return;
+    if (kolik() > bylo) zvuk('odpoved', kolik());
     kresli(); kdyzMajiVsichni();
   });
 }
@@ -89,8 +96,8 @@ const maHotovo = p => !!odpovedi[p] && !odpovedi[p].meni;      // meni: hráč s
 /** Každá změna odpovědi odpočet spustí znovu, rozepsaná oprava ho zastaví. */
 function kdyzMajiVsichni() {
   const hotovo = () => { const l = hra.faze === 'otazka' && !hra.pauza ? maHrat() : []; return l.length > 0 && l.every(maHotovo); };
-  clearTimeout(zavre);
-  if (hotovo()) zavre = setTimeout(() => { if (hotovo()) uzavri(); }, ROZMYSLENI);
+  clearTimeout(zavre); zavreV = null;
+  if (hotovo()) { zavreV = db.now() + ROZMYSLENI; zavre = setTimeout(() => { if (hotovo()) uzavri(); }, ROZMYSLENI); }
 }
 
 function spustOtazku() {
@@ -104,7 +111,7 @@ function uzavri() {
   hra.jmena = { ...hra.jmena, ...Object.fromEntries(Object.entries(hraci).map(([p, h]) => [p, h.jmeno])) };
   hra.r = vyhodnot(typ(), q(), odpovedi, maHrat());
   hra.faze = 'kontrola'; odhlas?.(); odhlas = null;
-  gong(); zmena();
+  zmena();
 }
 
 function zacniKolo() {
@@ -186,7 +193,7 @@ const akce = {
       if (hra.faze === 'otazka') hra.konec = db.now() + hra.pauza.zbyva;
       hra.pauza = null; zmena();
       if (hra.faze === 'otazka') kdyzMajiVsichni();
-    } else { hra.pauza = { zbyva: Math.max(0, hra.konec - db.now()) || 0 }; zmena(); }
+    } else { hra.pauza = { zbyva: Math.max(0, hra.konec - db.now()) || 0 }; zmena(); kdyzMajiVsichni(); }
   },
   ukonci() {
     const rozehrana = ['otazka', 'kontrola'].includes(hra.faze);
@@ -246,25 +253,29 @@ addEventListener('keydown', e => {
   if (e.key.toLowerCase() === 'm') return akce.hudba();
   if ([' ', 'Enter', 'ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); if (hra.pauza || !['lobby', 'otazka'].includes(hra.faze)) dal(); }   // běžící otázku jde ukončit jen tlačítkem
 });
-for (const u of ['pointerdown', 'keydown']) addEventListener(u, () => { zvuk ??= new (window.AudioContext || window.webkitAudioContext)(); }, { once: true });
 
 // ---------- čas a zvuk ----------
-function pip(f, d, hlas = 0.15) {
-  if (!zvuk) return;
-  const o = zvuk.createOscillator(), g = zvuk.createGain();
-  o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(hlas, zvuk.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001, zvuk.currentTime + d);
-  o.connect(g).connect(zvuk.destination); o.start(); o.stop(zvuk.currentTime + d);
+const UROVEN = { lobby: 0.7, kolo: 0.7, otazka: 1, kontrola: 0.3, vysledek: 0.35, zebricek: 0.7, konec: 0.5 };      // jak nahlas je kde hudba
+/** Zvuk při přechodu na další obrazovku. */
+function prechod() {
+  const ted = hra.faze === 'otazka' ? qid() : hra.faze, drive = znelo;
+  if (hra.pauza || ted === drive) return;
+  znelo = ted;
+  if (drive === null) return;      // obnovená stránka
+  if (hra.faze === 'kontrola') { if (drive !== 'vysledek' && !odbito) zvuk('gong'); }
+  else if (hra.faze === 'vysledek') { zvuk('vysledek'); if (Object.values(hra.log.at(-1).vys).some(v => v.p)) zvuk('pije'); }
+  else zvuk({ kolo: 'kolo', otazka: 'otazka', zebricek: 'poradi', konec: 'vyhra' }[hra.faze] || 'pripojen');
 }
-function gong() { pip(220, 1.2, 0.3); pip(330, 0.9, 0.2); }
 
 function tik() {
-  if (hra.faze !== 'otazka' || hra.pauza) return;
-  const ms = hra.konec - db.now(), s = Math.max(0, Math.ceil(ms / 1000));
+  const bezi = hra.faze === 'otazka' && !hra.pauza;
+  const ms = hra.konec - db.now(), s = bezi ? Math.max(0, Math.ceil(Math.min(ms, zavreV ? zavreV - db.now() : Infinity) / 1000)) : null;      // odpočítává se i zavírání, když mají všichni odesláno
+  hudba(hra.pauza ? 0 : UROVEN[hra.faze] * (bezi && s <= 3 ? 0.5 : 1));
+  if (!bezi) return;
   const p = document.getElementById('pivo'), n = document.getElementById('sekundy');
   if (p) p.style.height = `${Math.max(0, Math.min(1, ms / (hra.cas * 1000))) * 100}%`;
   if (n && n.textContent !== String(s)) n.textContent = s;
-  if (s !== posledniSekunda) { if (s <= 5 && s > 0) pip(660, 0.12); posledniSekunda = s; }
+  if (s !== posledniSekunda) { if (s <= 3) s ? zvuk('tik', s) : zvuk('gong'); odbito = s === 0; posledniSekunda = s; }      // gong přesně na nule, ne až po rezervě na doručení
   if (ms < -REZERVA) uzavri();
 }
 
@@ -277,7 +288,7 @@ function kresli() {
   if (!pripraveno) return;
   document.body.dataset.kolo = ['lobby', 'konec'].includes(hra.faze) ? '' : typ();
   document.body.dataset.faze = hra.faze;
-  hudba(hra.faze === 'otazka' && !hra.pauza);
+  prechod();
   app.innerHTML = hra.pauza ? pauza() : ({ lobby, kolo, otazka, kontrola, vysledek, zebricek, konec })[hra.faze]();
   tik(); vejdiSe();
 }
