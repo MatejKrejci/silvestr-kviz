@@ -93,18 +93,22 @@ export const SKLADBY = {
       { hraje: 'virbl', hlas: 0.28, od: 0.85, rytmus: 'x o o x o o x o o x o o x o x o' },
     ],
   },
-  pohoda: {     // kontrola odpovědí a výsledek: hraje pod mluvením
-    nazev: 'Kdo pije', tempo: 92, swing: 0.1, hlas: 1.4,
-    akordy: 'Fmaj7 | Em7 | Dm7 | C6 | Fmaj7 | Em7 | Dm7 G7 | C6',
+  pohoda: {     // kontrola odpovědí a výsledek: detektiv vyšetřuje, kdo pije
+    nazev: 'Kdo pije', tempo: 104, swing: 0.3, hlas: 1.25,
+    akordy: 'Am | Am | Dm | Am | F7 | E7 | Am | E7',
     party: [
-      { hraje: 'cinka', hlas: 0.26, noty: `
-        . . . . A5 . . G5 . . E5 . . . . . | . . . . G5 . . E5 . . D5 . . B4 . . | . . . . F5 . . E5 . . C5 . . A4 . . | G4 . . . . . . . . . . . . . . . |
-        . . . . C6 . . A5 . . G5 . . E5 . . | . . . . B5 . . G5 . . E5 . . . . . | . . F5 . . A5 . . G5 . . F5 . . D5 . | E5 . . . . . . . C5 . . . . . . .` },
-      { hraje: 'elpiano', hlas: 0.32, doprovod: 'a - - - - - a - - - . . a - - .' },
-      { hraje: 'basa', hlas: 0.7, doprovod: '1 . . . . . 5 . 5 . . . . . 1 .' },
-      { hraje: 'chrastitko', hlas: 0.26, rytmus: 'x o o x o o x o x o o x o o x o' },
-      { hraje: 'drivko', hlas: 0.22, rytmus: 'l . . l . . l . . . l . . l . .' },
-      { hraje: 'kopak', hlas: 0.5, rytmus: 'x . . . . . x . x . . . . . x .' },
+      { hraje: 'basa', hlas: 0.68, noty: `
+        A2 . . . C3 . . . D3 . . . D#3 . . E3 | E3 . . . D3 . . . C3 . . . B2 . . A2 | D3 . . . F3 . . . A3 . . . G#3 . . G3 | A2 . . . C3 . . . E3 . . . C3 . . A2 |
+        F2 . . . A2 . . . C3 . . . D#3 . . C3 | E2 . . . G#2 . . . B2 . . . D3 . . B2 | A2 . . . E3 . . . G3 . . . F#3 . . F3 | E3 . . . D3 . . . B2 . . . G#2 . . .` },
+      { hraje: 'marimba', hlas: 0.5, noty: `
+        . . . . E5 . . E5 D#5 . . E5 . . . . | . . . . A5 . . G5 . . E5 . . . . . | . . . . F5 . . F5 E5 . . F5 . . . . | . . . . E5 . . C5 . . A4 . . . . . |
+        . . . . A5 . . A5 G5 . . A5 . . . . | . . . . G#5 . . B5 . . E5 . . . . . | A4 . . C5 . . E5 . . G5 . . F#5 . . . | E5 . . . . . . . E5 . G#5 . B5 . . .` },
+      { hraje: 'pistala', hlas: 0.2, noty: `
+        . | . . . . . . . . . . . . E5 - A5 - | . | . . . . . . . . . . . . C5 - E5 - | . | . . . . . . . . . . . . G#5 - B5 - | . | .` },
+      { hraje: 'elpiano', hlas: 0.3, doprovod: '. . . . . . a - . . . . . . a -' },
+      { hraje: 'drivko', hlas: 0.45, rytmus: '. . . . h . . . . . . . h . . .' },
+      { hraje: 'hajtka', hlas: 0.22, rytmus: 'x . . . x . . x x . . . x . . x' },
+      { hraje: 'kopak', hlas: 0.5, rytmus: 'x . . . . . . . x . . . . . . .' },
     ],
   },
   polka: {      // vyhlášení vítěze
