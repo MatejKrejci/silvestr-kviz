@@ -1,9 +1,9 @@
 // Hudba k otázkám přes oficiální přehrávač YouTube. Nic se nestahuje. Když YouTube nejede, hraje se prostě bez hudby.
-const VIDEO = 'Ngpf6UtPn4k';      // jiná písnička: sem patří to, co je v odkazu za „watch?v=“
+const VIDEO = 'XwHrhTn4n5M';      // Kahoot!: The 20 Second Answer Medley. Jiná písnička: sem patří to, co je v odkazu za „watch?v=“
 const HLASITOST = 60;             // 0 až 100
 
 const okno = document.getElementById('hudba');
-let prehravac = null, chce = false, zacalo = false, zapnuta = true;
+let prehravac = null, chce = false, zacalo = false, zapnuta = true, chyby = 0;
 try { zapnuta = localStorage.getItem('kviz-hudba') !== 'vyp'; } catch { /* anonymní okno */ }
 
 function nacti() {
@@ -11,11 +11,19 @@ function nacti() {
   window.onYouTubeIframeAPIReady = () => {
     const p = new YT.Player(okno.firstElementChild, {
       width: '100%', height: '100%', videoId: VIDEO, host: 'https://www.youtube-nocookie.com',
-      playerVars: { loop: 1, playlist: VIDEO, playsinline: 1, rel: 0, disablekb: 1 },
+      playerVars: { playsinline: 1, rel: 0, disablekb: 1 },
       events: {
         onReady() { prehravac = p; p.setVolume(HLASITOST); uplatni(); },
-        onStateChange(e) { if (e.data === YT.PlayerState.PLAYING) { zacalo = true; if (!chce) p.pauseVideo(); } },
-        onError(e) { console.warn('Hudba nejde přehrát, YouTube hlásí chybu', e.data); prehravac = null; uplatni(); },
+        onStateChange(e) {
+          if (e.data === YT.PlayerState.PLAYING) { zacalo = true; chyby = 0; if (!chce) p.pauseVideo(); }
+          if (e.data === YT.PlayerState.ENDED) { p.seekTo(0); if (chce) p.playVideo(); }
+        },
+        /** Výpadek uprostřed: načte písničku znovu. Když nejde třikrát po sobě ani začít, hraje se bez ní. */
+        onError(e) {
+          console.warn('Hudba nejde přehrát, YouTube hlásí chybu', e.data);
+          if (++chyby >= 3) { prehravac = null; return uplatni(); }
+          setTimeout(() => { if (chce) p.loadVideoById(VIDEO); else p.cueVideoById(VIDEO); }, 500);
+        },
       },
     });
   };
